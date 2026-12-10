@@ -1835,32 +1835,6 @@
   "updated": "2026-12-09T07:45:00Z",
   "thumb_src": "media/thumb_J-0030.jpg"
  },
- "J-0031": {
-  "brief": "Next faceless script in the Decoy series (after Tesla J-0007, Apple Store J-0008, iPhone 128GB J-0030). Topic: Jio's Rs 299 1.5GB/day plan has no unlimited 5G, so Rs 349 (2GB/day + unlimited 5G) looks like the smart deal for Rs 50 more; Airtel went further and removed all 1.5GB/day plans in Aug 2026. Technical layer: the 5G eligibility rule and 28-day validity = 13 recharges a year. Faceless 3D like Case 3.",
-  "code": "J-0031",
-  "created": "2026-12-09T07:46:00Z",
-  "cta_keyword": "RECHARGE",
-  "episode": 4,
-  "episode_label": "Case 4",
-  "footage": "chat",
-  "format": "script",
-  "log": [
-   {
-    "at": "2026-12-09T08:05:00Z",
-    "by": "claude",
-    "msg": "Picked Decoy Case 4 topic (Jio Rs 299 vs Rs 349, Airtel dropping 1.5GB plans), checked plan details and the 5G rule against Business Today, TelecomTalk, ThePrint/PTI and Outlook Business, wrote the VO and fact sheet, sent in chat for approval."
-   }
-  ],
-  "requested": "2026-12-09T07:46:00Z",
-  "script": "# Decoy Case 4: \"₹299 wala recharge aapke liye nahi bana\" (VO script)\n**Length:** about 60 s · **Format:** faceless 3D, ElevenLabs VO (Rajesh voice, one generation)\n\n## VO (paste into ElevenLabs)\n\n₹299 wala recharge plan… aapke liye bana hi nahi hai.\n\nJio app kholo. Do plan dikhenge.\n₹299: roz 1.5GB, 28 din.\n₹349: roz 2GB, 28 din… aur unlimited 5G.\n\nRuko. Phone pe 5G ka icon toh dono mein aata hai na? Nahi. 2024 se Jio ka rule hai: unlimited 5G sirf unhi plans pe, jinmein roz 2GB ya usse zyada data hai. 5G phone, par ₹299 wala plan.\n\nAb dimaag bolta hai: bas 50 rupaye aur. Mahine ka 14GB extra, aur unlimited 5G. Aur aap seedha ₹349 le lete ho.\n\n₹299 ka kaam bikna nahi hai. Uska kaam hai ₹349 ko smart deal dikhana. Ye ek decoy hai.\n\nAur jab decoy se bhi kaam na chale? August 2026 mein Airtel ne ₹299 plan hi hata diya. Saare 1.5GB wale plans gayab. Ab seedha ₹349, yaani lagbhag 16% mehenga.\n\nAur ek technical game. Ye \"mahine\" ka plan 28 din ka hai. Saal mein 365 din, yaani 13 recharge, 12 nahi. ₹349 ka 13 baar matlab ₹4,537 saal ka. Har saal ek extra mahine ka paisa.\n\nYe meri analysis hai, Jio ya Airtel ka official statement nahi.\n\nAap kuch bhi bechte ho? Do plan ke beech chhota sa gap rakho. \"Bas 50 rupaye aur\" sabse zyada bechta hai.\n\nDecoy Case 4 done. Comment karo RECHARGE, aur Case 5 ke liye follow karo.\n\n## Fact sheet (checked 9 Dec 2026)\n- Jio Rs 349: 2GB/day, 28 days, unlimited voice, 100 SMS/day, unlimited 5G for eligible users (TelecomTalk, 28 Apr 2026).\n- Jio Rs 299: 1.5GB/day, 28 days; Jio kept it in Aug 2026 (Business Today, 18 Aug 2026). Jio Prime (Rs 300) locks eligible plan prices until 5 Sept 2027.\n- Jio rule since July 2024: \"Unlimited 5G data will now be available exclusively on plans with 2GB or more data per day\"; 1.5GB/day plans lost unlimited 5G (Business Today, 4 Jul 2024).\n- Data math: 2GB x 28 = 56GB vs 1.5GB x 28 = 42GB, so 14GB more per 28 days for Rs 50.\n- Airtel removed Rs 299 (1.5GB/day, 28 days), Rs 319, Rs 579, Rs 619 (all 1.5GB/day) and Rs 649 (2GB/day, 56 days) in Aug 2026, seen in its app with no official announcement; Rs 349 with unlimited 5G is the step up, about 16% more for Rs 299 users (PTI via ThePrint, 12 Aug 2026; Outlook Business, 13 Aug 2026).\n- Gopal Vittal (Airtel): cheap unlimited data means \"ARPU is capped\"; Airtel India ARPU Rs 264 in Q1 FY27, up 5.6% (same PTI report). Not used in VO; can go on screen as a quote card.\n- 28-day validity: 365 / 28 = 13.04, so 13 recharges a year; 13 x Rs 349 = Rs 4,537. TRAI (Jan 2022) ordered telcos to offer at least one plan voucher, one special tariff voucher and one combo voucher with 30-day validity, but the popular packs stay 28 days.\n- Rs 349 vs Rs 299 = +16.7%.\n- Calling Rs 299 a decoy is Rajesh's analysis, not a Jio or Airtel statement, hence the disclaimer line.\n- Telecom prices change often and can differ by circle; re-check in the Jio and Airtel apps on the day of the VO.\n\n## Visual beats (for the storyboard)\n1. Hook: two recharge cards on a 3D phone screen, ₹299 card cracks.\n2. Jio app: two plan cards slide in, GB/day meters fill, 28-din chips.\n3. 5G icon on a phone flickers off on the ₹299 side; rule card \"2GB/day ya zyada = unlimited 5G\" stamps in.\n4. \"Bas ₹50 aur\" thought bubble, +14GB pill, hand taps ₹349.\n5. DECOY stamp on ₹299.\n6. Airtel beat: ₹299, ₹319, ₹579, ₹619 cards fall off a shelf; ₹349 left alone; +16% counter.\n7. Calendar: 28-day blocks fill a year, the 13th block drops in red; ₹4,537 counter rolls up.\n8. Disclaimer chip, then the seller lesson: two cards with a small gap, \"bas ₹50 aur\" glowing.\n9. CTA: neon \"DECOY CASE 4\", comment card typing RECHARGE, + Follow.",
-  "series": "decoy",
-  "stage": "script",
-  "started": "2026-12-09T07:46:00Z",
-  "status": "review",
-  "storyboard_first": true,
-  "title": "Decoy Case 4: ₹299 recharge is the decoy (Jio vs Airtel)",
-  "updated": "2026-12-09T08:05:00Z"
- },
  "J-0032": {
   "brief": "New faceless series App Andar Se: one small system-design concept per reel, taught through an everyday Indian app moment (not too technical). Ep 1, picked by Rajesh from the topic list (#8): WhatsApp single, double and blue ticks explain acknowledgements (ACK) and store and forward. Faceless 3D in the Decoy Case 3 look.",
   "caption": "WhatsApp pe ek tick = block? 🤔 Asli matlab samjho: 1 tick, 2 tick aur blue tick ke peeche ka system design 📮\n\nApp Andar Se, Ep 1. Comment karo TICK 👇\n\n#whatsapp #systemdesign #techhindi #coding #appandarse",
