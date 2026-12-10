@@ -1,5 +1,25 @@
 [
  {
+  "id": "a-20261210-aas-scripts",
+  "at": "2026-12-10T10:26:46Z",
+  "kind": "script",
+  "title": "App Andar Se Eps 2–8 scripts written for review",
+  "detail": "7 scripts (J-0033 to J-0039): BookMyShow seat lock, UPI retry, IRCTC Tatkal queue, OTP limit, likes count, caching, live final. Each 41–50 s with fact sheet and caption.",
+  "job": null,
+  "by": "claude",
+  "where": "chat"
+ },
+ {
+  "id": "a-20261210-analysis",
+  "at": "2026-12-10T10:26:46Z",
+  "kind": "insight",
+  "title": "Why recent reels underperform",
+  "detail": "Winners (Decoy 1–2, 31–43 lakh views) open on something everyone has seen plus a surprising 'kyun'; 28–31% skip. Recent GTA and AI se app hooks were news/tool-led: 41–61% skip. Decoy 3 held best (20% skip) but had no share trigger: 11 shares. New scripts: daily-life hook, open loop, concept named late, 40–50 s, 'bhejo us dost ko' share line.",
+  "job": null,
+  "by": "claude",
+  "where": "chat"
+ },
+ {
   "id": "a-mxhejkx3",
   "at": "2026-12-10T10:16:20.391Z",
   "kind": "note",
