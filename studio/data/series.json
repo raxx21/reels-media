@@ -1,0 +1,55 @@
+[
+ {
+  "about": "Faceless 3D reels on the decoy pricing tricks brands use on you.",
+  "color": "#e57f26",
+  "ideas": [],
+  "name": "Decoy Cases",
+  "order": 1,
+  "id": "decoy"
+ },
+ {
+  "about": "Simple system-design ideas behind the apps you use every day, as a mini Indian town.",
+  "color": "#11905f",
+  "ideas": [
+   {
+    "note": "Why the seat you picked is held for 8 minutes: locking and timeouts.",
+    "title": "BookMyShow seat lock"
+   },
+   {
+    "note": "Why a retry doesn't charge you twice: idempotency keys.",
+    "title": "UPI double payment"
+   },
+   {
+    "note": "Waiting rooms and queues when lakhs click at 10 AM.",
+    "title": "IRCTC Tatkal queue"
+   },
+   {
+    "note": "Why your like count jumps around: eventual consistency.",
+    "title": "Instagram likes count"
+   },
+   {
+    "note": "Caching.",
+    "title": "Why apps load fast the second time"
+   },
+   {
+    "note": "Why you can't ask for 50 OTPs: rate limiting.",
+    "title": "OTP limit"
+   },
+   {
+    "note": "Crores of viewers at once: CDN and autoscaling.",
+    "title": "Hotstar cricket final"
+   }
+  ],
+  "name": "App Andar Se",
+  "order": 2,
+  "id": "app-andar-se"
+ },
+ {
+  "about": "How AI tools work inside, shown as real 3D frames approved before rendering.",
+  "color": "#2a6fdb",
+  "ideas": [],
+  "name": "AI Andar Se",
+  "order": 3,
+  "id": "ai-andar-se"
+ }
+]

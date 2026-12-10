@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rajesh Content Studio</title>
+<meta name="description" content="Production studio for @therajeshchityal reels: pipeline, series, posting calendar, insights and activity.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f26a1b'/%3E%3Cpath d='M24 18l22 14-22 14z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+<nav class="rail" aria-label="Studio sections">
+  <div class="logo">Content <b>Studio</b><small>@therajeshchityal</small></div>
+  <a class="nav" href="#today" data-v="today"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Today<span class="n" id="n-attn" hidden></span></a>
+  <a class="nav" href="#pipeline" data-v="pipeline"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg>Pipeline</a>
+  <a class="nav" href="#series" data-v="series"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Series</a>
+  <a class="nav" href="#calendar" data-v="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</a>
+  <a class="nav" href="#insights" data-v="insights"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights</a>
+  <a class="nav" href="#activity" data-v="activity"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Activity</a>
+  <a class="nav" href="#inbox" data-v="inbox"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg>Claude inbox<span class="n" id="n-inbox" hidden></span></a>
+  <a class="nav" href="#style" data-v="style"><svg viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 8h8M8 12h6"/></svg>Style Book</a>
+  <div class="railfoot"><button class="sync" id="syncbtn"><i></i><span id="synctext">Connecting…</span></button></div>
+</nav>
+<main>
+  <div class="top">
+    <button class="ask" id="ask" aria-label="Send to Claude"><i></i><span>Tell Claude: write a script, schedule a post, fix something…</span><kbd>/</kbd></button>
+    <span class="topsync" id="topsync"></span>
+    <button class="btn pri" id="newbtn">+ New</button>
+  </div>
+  <div id="notice" class="notice" hidden></div>
+
+  <section class="view" id="v-today">
+    <h1 class="t" id="hello">Today</h1>
+    <p class="lede" id="todayline">Loading your studio…</p>
+    <div class="sec"><h2 class="h">In production</h2><a href="#pipeline">Open pipeline</a></div>
+    <div class="strip" id="strip"></div>
+    <div class="stripkey" id="stripkey"></div>
+    <div class="grid2">
+      <div class="card"><div class="sec"><h2 class="h">Needs you</h2></div><div class="todo" id="todo"></div></div>
+      <div class="card"><div class="sec"><h2 class="h">Going out</h2><a href="#calendar">Calendar</a></div><div class="sched" id="goingout"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><div class="sec"><h2 class="h" id="perfh">Latest reels</h2><a href="#insights">Insights</a></div><div class="bars" id="perf"></div></div>
+      <div class="card"><div class="sec"><h2 class="h">Recent activity</h2><a href="#activity">All activity</a></div><div class="act" id="recent"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-pipeline" hidden>
+    <h1 class="t">Pipeline</h1>
+    <p class="lede">Every reel from idea to done. Open a card for its video, storyboard, script and posts.</p>
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="Search titles, scripts, codes" aria-label="Search jobs">
+      <div id="serchips" class="actions"></div>
+    </div>
+    <div class="board" id="board"></div>
+  </section>
+
+  <section class="view" id="v-series" hidden>
+    <h1 class="t">Series</h1>
+    <p class="lede">Your running formats, their episodes, and the ideas queued up next.</p>
+    <div class="series" id="serieslist"></div>
+  </section>
+
+  <section class="view" id="v-calendar" hidden>
+    <div class="sec"><div><h1 class="t">Calendar</h1><p class="lede" style="margin:0" id="calline">Posts scheduled and published through Metricool.</p></div><div class="actions"><button class="btn" id="wkprev" aria-label="Previous week">←</button><button class="btn" id="wknow">This week</button><button class="btn" id="wknext" aria-label="Next week">→</button><button class="btn pri" id="schedbtn">Schedule a post</button></div></div>
+    <div class="week" id="week" style="margin-top:16px"></div>
+    <div class="card"><div class="sec"><h2 class="h" id="callisth">This week</h2><span class="muted small" id="calfresh"></span></div><div class="sched" id="callist"></div></div>
+  </section>
+
+  <section class="view" id="v-insights" hidden>
+    <div class="sec"><div><h1 class="t" id="insh">Insights</h1><p class="lede" style="margin:0" id="insline">Instagram reel performance from Metricool.</p></div>
+      <div class="actions" id="insrange"><button class="chip" data-d="7" aria-pressed="false">7 days</button><button class="chip" data-d="30" aria-pressed="true">30 days</button><button class="chip" data-d="90" aria-pressed="false">90 days</button><button class="chip" data-d="0" aria-pressed="false">All</button></div></div>
+    <div class="kpis" id="kpis" style="margin-top:16px"></div>
+    <div class="card" style="margin-bottom:18px"><div class="sec"><h2 class="h">Views by reel</h2><span class="muted small" id="insfresh"></span></div><div class="bars" id="insbars"></div></div>
+    <div class="card"><div class="sec"><h2 class="h">Every reel</h2><span class="muted small">YouTube per-video numbers aren't in Metricool; check YouTube Studio.</span></div><div class="scroll"><table id="instable"></table></div></div>
+  </section>
+
+  <section class="view" id="v-activity" hidden>
+    <h1 class="t">Activity</h1>
+    <p class="lede">Everything done for the Studio, in Claude chats and on this site.</p>
+    <div class="toolbar" id="actchips"></div>
+    <div class="card"><div class="act" id="actlist"></div></div>
+  </section>
+
+  <section class="view" id="v-inbox" hidden>
+    <div class="sec"><div><h1 class="t">Claude inbox</h1><p class="lede" style="margin:0">What you send from this site. Claude picks it up in your next chat (say "sync studio") and marks each one done.</p></div><button class="btn pri" id="inboxnew">Send to Claude</button></div>
+    <div class="card" style="margin-top:16px"><div class="act inbox" id="inboxlist"></div></div>
+  </section>
+
+  <section class="view" id="v-style" hidden>
+    <h1 class="t">Style Book</h1>
+    <p class="lede">Claude reads these rules before every job. Change a rule once and every future reel follows it.</p>
+    <div class="presets" id="presets"><div class="empty">Loading your rules…</div></div>
+  </section>
+</main>
+</div>
+
+<nav class="tabs" aria-label="Studio sections">
+  <a href="#today" data-v="today"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Today</a>
+  <a href="#pipeline" data-v="pipeline"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg>Pipeline</a>
+  <a href="#calendar" data-v="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</a>
+  <a href="#insights" data-v="insights"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights</a>
+  <a href="#series" data-v="series"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Series</a>
+  <a href="#inbox" data-v="inbox"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg>Inbox</a>
+</nav>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Details"></aside>
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+ "face": {
+  "name": "Face reel",
+  "rules": "- Face reels follow MY OWN reference reels (Screenshot to Code, Virality predictor, Claude Startups, Hack Your TV). Never the faceless orange style.\n- Always storyboard first: one still per beat in the real layout, with the line I say, the motion and the sound. Render only after I approve.\n- Use my graded footage as given. If I attach a LUT, apply it only to ungraded footage.\n- Black frame. The headline is fixed on top all the way through: Merriweather 900 italic, cream with orange keywords.\n- The 16:9 band (y 656–1264) shows my face or ONE real screen at a time.\n- One small label pill under the band. It adds a fact; it never repeats my words. No word-by-word subtitles.\n- Animation must not look AI-made: slow push-ins, orange boxes drawn around what I talk about, a cursor on real UI, strong ease-out entrances. No bounce, glow, shake or flash.\n- Cut my repeats and false starts. Aim for 35–45 s. Punch in and out on jump cuts.\n- No silent pauses: set every cut from the audio waveform, not the transcript (about 0.05 s before the first word and 0.07 s after the last). Cut breaths and pauses under screens. Keep my natural speed. 1.08x felt too fast. Tight cuts alone set the pace. Re-listen to every join for stumbles and repeated words.\n- Zooms must be smooth: punch-ins only on face-to-face jump cuts, about 1.0 / 1.08, anchored on my face. Screens open already framed and drift slowly. No fast zoom from the full page, no whip transitions.\n- End: a comment card types the keyword, then the \"+ Follow\" pill is clicked into \"✓ Following\".",
+  "summary": "Your talking-head recording in your reference layout: serif headline, 16:9 band with real screens, label pill, comment and follow CTA.",
+  "updated": "2026-11-03T16:30:00Z"
+ },
+ "caption": {
+  "name": "Caption",
+  "rules": "- Keep it short: a hook line with the main search keyword, 2–3 lines of value, then the comment-keyword CTA.\n- At most 5 hashtags (Instagram only supports 5), specific before broad.\n- 1–2 emoji at most.",
+  "summary": "A short SEO caption with at most 5 hashtags.",
+  "updated": "2026-11-03T16:30:00Z"
+ },
+ "general": {
+  "name": "General",
+  "rules": "- Creator: Rajesh Chityal, @therajeshchityal. Hinglish AI and tech content, written in Latin script.\n- Output-first and screen-led: show the real product, website, repo or result on screen. Draw only what has no real source.\n- Never copy a reference video. Use it for structure, pacing and tone only.\n- Reels are 1080×1920 at 30 fps, H.264 + AAC. Keep key text inside the Instagram profile-grid crop (y 240–1680).\n- Sound: a music bed under the voice plus SFX on real on-screen actions. Mix at −14 LUFS.\n- Check every number on screen against a live source on the day. If he says an outdated number, show today's number in the on-screen text.\n- CTA: follow, and comment a keyword. His automation DMs the link.\n- Every video job also gets a short SEO caption with at most 5 hashtags.",
+  "summary": "Applies to every job.",
+  "updated": "2026-11-03T16:30:00Z"
+ },
+ "overlay": {
+  "name": "Title + CTA overlay",
+  "rules": "- Keep the clip as it is: full-frame 9:16, no re-grade.\n- Title at the top inside the grid crop, with my orange keyword (\"Want to generate this video for your <o>car</o> for free?\").\n- A comment CTA (\"Comment ANYTHING · I'll DM you the full prompt\") above the bottom zone.\n- Entrances only, no extra motion. Deliver with an SEO caption.",
+  "summary": "An existing clip (like the AI car video) with your title and a comment CTA on top.",
+  "updated": "2026-11-03T16:30:00Z"
+ },
+ "script": {
+  "example": "# \"Apna TV Hack Karo\" — Reel Script (Claude Code × CleanYourTV)\n**Length:** about 50 s · **Format:** 9:16 faceless reel · **Voice:** ElevenLabs, high-energy Hinglish\n\nVisual cues are in [brackets]. The **VOICEOVER** block at the bottom is the clean text to paste into ElevenLabs.\n\n---\n\n### 1. HOOK (0:00–0:05)\n[Slow, laggy TV loading spinner → glitch → \"10× FASTER\" slam]\nLog apna TV hack karke usko 10 guna fast bana rahe hain.\nAur internet pe ye trend aag ki tarah phail raha hai.\n\n### 2. ORIGIN (0:05–0:13)\n[Laptop with a \"CLAUDE CODE\" chip → dotted Wi-Fi line → TV]\nShuruaat hui jab ek developer ne apne parents ke slow Android TV ke liye Claude Code ko bola:\n\"Isko saaf kar do.\"\n\n### 3. WHAT IT DID (0:13–0:25)\n[Bloatware app grid; icons drop off one by one; counter rolls up to 25]\nClaude ne Wi-Fi pe TV se connect kiya.\n25 bekaar pre-installed apps disable kar diye.\n[Ad banners on the home screen get crossed out]\nHome screen ke ads hataye.\n[Eye icons blink out]\nTracking kam ki.\n[Old cluttered launcher wipes to a clean dark home screen]\nAur poora home screen badal ke ek clean, minimal launcher laga diya.\n\n### 4. THE REPO (0:25–0:35)\n[GitHub card: \"CleanYourTV\" with a star counter ticking up]\nAb ye experiment ek free GitHub repo ban chuka hai: CleanYourTV.\n[Three steps pop in: 1 CONNECT · 2 PROMPT · 3 APPROVE]\nClaude Code ko TV se connect karo, setup prompt do, aur bas approve karo kaunse apps band karne hain.\n\n### 5. COMPATIBILITY + SAFETY (0:35–0:45)\n[Android TV / Google TV chips go green; Samsung / LG / Fire TV chips go grey ✗]\nYe sirf Android TV aur Google TV pe chalta hai, aur bahut saare brands ke models list mein hain.\n[Backup box → restore arrow]\nPasand nahi aaya? Backup aur restore ka option bhi hai.\n[Small warning chip: \"TV MODEL CHECK KARO · BATCH MEIN KARO\"]\nBas ek kaam karo: pehle apna model check karo, aur kaam ho jaane ke baad wireless debugging band kar do.\n\n### 6. CTA (0:45–0:50)\n[Follow button click → comment bubble types \"TV\"]\nTry karna hai? Follow karo aur comment mein \"TV\" likho.\nFree repo aur poori setup guide DM kar dunga.\n\n---\n\n## VOICEOVER (paste into ElevenLabs)\n\nLog apna TV hack karke usko 10 guna fast bana rahe hain. Aur internet pe ye trend aag ki tarah phail raha hai.\n\nShuruaat hui jab ek developer ne apne parents ke slow Android TV ke liye Claude Code ko bola: isko saaf kar do.\n\nClaude ne Wi-Fi pe TV se connect kiya. 25 bekaar pre-installed apps disable kar diye. Home screen ke ads hataye. Tracking kam ki. Aur poora home screen badal ke ek clean, minimal launcher laga diya.\n\nAb ye experiment ek free GitHub repo ban chuka hai: CleanYourTV. Claude Code ko TV se connect karo, setup prompt do, aur bas approve karo kaunse apps band karne hain.\n\nYe sirf Android TV aur Google TV pe chalta hai, aur bahut saare brands ke models list mein hain. Pasand nahi aaya? Backup aur restore ka option bhi hai. Bas ek kaam karo: pehle apna model check karo, aur kaam ho jaane ke baad wireless debugging band kar do.\n\nTry karna hai? Follow karo aur comment mein TV likho. Free repo aur poori setup guide DM kar dunga.\n",
+  "name": "Script",
+  "rules": "- My format: title line, then Length · Format · Voice; numbered beats with timings; [visual cues] in brackets; a clean VOICEOVER block at the end for ElevenLabs.\n- Hinglish in Latin script, short punchy lines, English tech words kept in English.\n- Hook in the first 2 seconds: a claim, a contrast or a number.\n- Match the reference's tone (fast-paced, deadpan and serious, or high-energy) and keep its beats. Don't copy its sentences.\n- No invented stats. Add \"NOT FINANCIAL ADVICE\" on money topics.\n- CTA: \"Follow karo aur comment mein \"<KEYWORD>\" likho, … DM kar dunga\".",
+  "summary": "A Hinglish script in your format from a topic or a reference reel.",
+  "updated": "2026-11-03T16:30:00Z"
+ },
+ "youtube": {
+  "name": "YouTube explainer",
+  "rules": "- 1920×1080, Kurzgesagt-style flat animation to my ElevenLabs Hinglish voiceover (reference: AI brain rot).\n- Story-driven. For the \"how AI works\" series, use one recurring main character, one story per concept, and a hook that keeps people to the end.\n- Something always moves: parallax, small character acting, drifting particles.\n- Deliver the MP4, 3 title options, a description with chapters, and 5 hashtags.",
+  "summary": "A 16:9 animated explainer to a voiceover, with a title, description and chapters.",
+  "updated": "2026-11-03T16:30:00Z"
+ },
+ "faceless": {
+  "name": "Faceless reel",
+  "rules": "- Use the whole 9:16 screen for motion graphics. No top title tag, no centred square box.\n- No titles or headers on any screen (no section headings like \"1 GENERATIVE AI\", no name banners, no kicker lines). The visuals and the bottom subtitles carry it. Short stamps and real screenshots are fine.\n- Subtitles at the bottom, inside the profile-grid crop, so frames aren't cut.\n- Attention-holding, never static: a new frame or scene change every 1–3 s, constant motion.\n- Click sounds and rich SFX on every cut, chip and number, so people watch to the end.\n- Orange high-energy look on a dark background. Use 3D (Three.js) where a physical moment helps.\n- Use my hyperframes-faceless-reels skill when it is available.",
+  "summary": "An ElevenLabs voiceover turned into full-screen orange motion graphics with bottom subtitles and rich sound.",
+  "updated": "2026-11-03T16:30:00Z"
+ }
+}
