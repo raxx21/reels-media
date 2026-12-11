@@ -1,5 +1,15 @@
 [
  {
+  "id": "a-20261211-ep2render",
+  "at": "2026-12-11T08:11:57Z",
+  "kind": "render",
+  "title": "App Andar Se Ep 2 reel rendered (J-0033)",
+  "detail": "38.4 s, night cinematic look, new hook with two hands racing for seat F7. Waiting on Raj's yes to schedule.",
+  "job": "J-0033",
+  "by": "claude",
+  "where": "chat"
+ },
+ {
   "id": "a-20261211-ep2look",
   "at": "2026-12-11T07:57:21Z",
   "kind": "insight",
