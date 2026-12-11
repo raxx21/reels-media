@@ -1,5 +1,15 @@
 [
   {
+    "id": "a-20261211-0837-j40p",
+    "at": "2026-12-11T08:36:34Z",
+    "kind": "schedule",
+    "title": "App Andar Se Ep 1 v2 scheduled as an Instagram trial reel",
+    "detail": "21:00 IST Dec 11, Metricool post 463583255. Ep 2 goes at 20:00 from its own thread.",
+    "job": "J-0040",
+    "by": "claude",
+    "where": "chat"
+  },
+  {
     "id": "a-20261211-0835-j40r",
     "at": "2026-12-11T08:30:46Z",
     "kind": "render",

@@ -2169,8 +2169,8 @@
     "series": "app-andar-se",
     "episode": 1,
     "episode_label": "Ep 1 v2",
-    "stage": "review",
-    "status": "review",
+    "stage": "scheduled",
+    "status": "scheduled",
     "created": "2026-12-11T08:05:00Z",
     "updated": "2026-12-11T08:05:00Z",
     "requested": "2026-12-11T07:47:51Z",
@@ -2187,7 +2187,15 @@
         "label": "Final reel 1080x1920, 50.5 s"
       }
     ],
-    "posts": [],
+    "posts": [
+      {
+        "network": "instagram",
+        "type": "TRIAL_REEL",
+        "at": "2026-12-11T21:00:00",
+        "status": "pending",
+        "id": 463583255
+      }
+    ],
     "log": [
       {
         "at": "2026-12-11T08:05:00Z",
@@ -2196,7 +2204,8 @@
       },
       "2026-12-11 voiceover made once in ElevenLabs (49.5 s)",
       "2026-12-11 switched the whole town to a dark night look after Raj said bright scenes hurt the eyes",
-      "2026-12-11 final render 1080x1920 30fps, 50.5 s, -14.2 LUFS; waiting for Raj to watch before scheduling"
+      "2026-12-11 final render 1080x1920 30fps, 50.5 s, -14.2 LUFS; waiting for Raj to watch before scheduling",
+      "2026-12-11 scheduled on Instagram as a trial reel for 21:00 IST today (Metricool 463583255), after Raj said yes"
     ],
     "media_url": "https://raw.githubusercontent.com/raxx21/reels-media/main/2026-12/app_andar_se_ep1v2_whatsapp_ticks.mp4",
     "thumb_src": "media/thumb_J-0040.jpg"
