@@ -2145,5 +2145,33 @@
     "msg": "Script written with the performance analysis applied (hook from daily life, open loop, concept named late, 40–50 s, share line). Waiting for your review."
    }
   ]
+ },
+ "J-0040": {
+  "code": "J-0040",
+  "title": "App Andar Se Ep 1 v2: Ye tick dost se aata hi nahi (WhatsApp ticks remake)",
+  "format": "faceless",
+  "series": "app-andar-se",
+  "episode": 1,
+  "episode_label": "Ep 1 v2",
+  "stage": "voice",
+  "status": "running",
+  "created": "2026-12-11T08:05:00Z",
+  "updated": "2026-12-11T08:05:00Z",
+  "requested": "2026-12-11T07:47:51Z",
+  "footage": "chat",
+  "remake_of": "J-0032",
+  "cta_keyword": "TICK",
+  "brief": "Remake of J-0032 (WhatsApp ticks) with a new hook and tighter script, posted today as an Instagram trial reel. Ep 1 trial reel got 127 views, 5.6 s watch, 67.5% skip. Built from what works in the Decoy reels: object fills the frame at 0 s, a contradiction stamp by 1 s, open loop with a number, about 40 s, share line. Reuses Ep 1's mini Indian town world.",
+  "script": "# App Andar Se Ep 1 v2: \"Ye tick dost se aata hi nahi\" (WhatsApp ticks remake)\n**Length:** about 40 s · **Format:** faceless 3D, mini Indian town world (Ep 1 look) · **Voice:** ElevenLabs Rajesh, Eleven v4, s50 sim75 (generate once)\n**Concept:** Acknowledgements (ACK) + store and forward · **Comment keyword:** TICK\n\n## Why the remake\n- Ep 1 (J-0032) Instagram trial reel, read 11 Dec: 127 views, 5.6 s average watch, 67.5% skipped. 66 s long.\n- Its first 3 s were a small static phone with a tiny tick, the BLOCKED stamp only at 2.5 s, then a wide still town shot (\"Ruko. Pehle samjho ye\").\n- Decoy Case 3 (best hold): the object fills the frame at 0 s, a stamp lands by 1 s and flips by 3.5 s. Now 29.8k views, 19.9% skip.\n- So v2: giant tick fills the screen at 0 s, a claim that contradicts what everyone believes, an open loop with a number (30 din) by 4 s, about 40 s, share line naming a friend type, TICK last.\n\n## Beats\n1. **0–3 s · Hook**: \"Ye ek grey tick aapke dost ke phone se aata hi nahi.\"  \n   [Giant chat bubble with ONE grey tick fills the screen; BLOCK? stamp slams, gets struck out; DOST SE NAHI stamp]\n2. **3–6 s · Open loop**: \"Toh kaun bhejta hai? Aur aapka message 30 din tak kahan ruk sakta hai?\"  \n   [Big orange '?' slam, fast fly over the town, '30 DIN' counter chip on the locked godown]\n3. **6–13 s · Server tick**: \"Send dabaya… pehle WhatsApp ke server pe jaata hai. Server bolta hai: mil gaya. Wahi hai ek grey tick.\"  \n   [Scooter carries the envelope from AAP's house to the WHATSAPP SERVER post office; MIL GAYA stamp; pigeon flies the receipt back; single tick pops]\n4. **13–18 s · Store**: \"Dost ka phone band hai? … locked, encrypted … 30 din tak. Jaise courier ka godown.\"  \n   [Dost's phone goes black (PHONE OFF), envelope goes into the godown locker, padlock clank, 1→30 DIN counter, scrambled text]\n5. **18–22 s · Delivered**: \"Phone on hua… Do grey tick.\"  \n   [Phone lights up, scooter delivers, pigeon carries receipt 2 back, ✓✓ grey]\n6. **22–28 s · Read**: \"Chat khola… Blue tick. Read receipts band hain? Toh ye receipt jaati hi nahi.\"  \n   [✓✓ turns blue with a whoosh; Read receipts toggle flips OFF, pigeon stops mid-air with a red X]\n7. **28–32 s · Payoff**: \"Toh ek tick pe atka message? Pehle socho, phone band hai ya net off. Block sirf ek wajah hai.\"  \n   [Three chips slam in: PHONE BAND, NET OFF, then a small BLOCK]\n8. **32–36 s · Concept**: \"System design mein har 'mil gaya' ko ACK kehte hain. Aur beech ka godown? Store and forward.\"  \n   [Receipt cards stack into ACK; godown sign STORE & FORWARD]\n9. **36–41 s · CTA + share**: \"App Andar Se. Comment karo TICK, aur bhejo us dost ko…\"  \n   [Comment card types TICK, + Follow → Following]\n\n## Fact sheet (checked 11 Dec 2026)\n- One grey tick = the message reached WhatsApp's servers, not the recipient's phone; two grey = delivered to the phone; two blue = read (only if read receipts are on). Blocked contacts also see one tick. (WhatsApp FAQ \"About check marks\"; How-To Geek.)\n- WhatsApp privacy policy: an undelivered message is kept encrypted on WhatsApp's servers for up to 30 days while it tries to deliver it.\n- With read receipts off, read receipts aren't sent (group chats are an exception); the script does not claim anything about groups.\n\n## Caption\nYe ek grey tick aapke dost ke phone se aata hi nahi 🤔 Toh kaun bhejta hai? App Andar Se, Ep 1. Comment karo TICK 👇\n\n#whatsapp #systemdesign #techhindi #coding #appandarse\n\n## VOICEOVER (paste into ElevenLabs)\n\nYe ek grey tick aapke dost ke phone se aata hi nahi.\nToh kaun bhejta hai? Aur aapka message 30 din tak kahan ruk sakta hai?\nSend dabaya. Message seedha dost ke paas nahi, pehle WhatsApp ke server pe jaata hai. Server bolta hai: mil gaya. Wahi hai ek grey tick.\nDost ka phone band hai? Server message ko locked, encrypted rakh leta hai. 30 din tak. Jaise courier ka godown.\nPhone on hua, message pahuncha, aur ab dost ka phone bolta hai: mil gaya. Do grey tick.\nChat khola? Phone phir bolta hai: padh liya. Blue tick. Read receipts band hain? Toh ye receipt jaati hi nahi.\nToh ek tick pe atka message? Pehle socho, phone band hai ya net off. Block sirf ek wajah hai.\nSystem design mein har \"mil gaya\" ko ACK kehte hain. Aur beech ka godown? Store and forward.\nApp Andar Se. Comment karo TICK, aur bhejo us dost ko jo har single tick pe sochta hai ki block ho gaya.",
+  "caption": "Ye ek grey tick aapke dost ke phone se aata hi nahi 🤔 Toh kaun bhejta hai? App Andar Se, Ep 1. Comment karo TICK 👇\n\n#whatsapp #systemdesign #techhindi #coding #appandarse",
+  "outputs": [],
+  "posts": [],
+  "log": [
+   {
+    "at": "2026-12-11T08:05:00Z",
+    "by": "claude",
+    "msg": "Rajesh asked for a remake of the WhatsApp ticks reel from what works and handed the script and storyboard okay to Claude. Checked Metricool (J-0032 IG: 127 views, 5.6 s watch, 67.5% skip; Decoy 3: 29.8k views, 19.9% skip) and the first seconds of both reels. Wrote v2 script with a new hook, about 40 s."
+   }
+  ]
  }
 }
