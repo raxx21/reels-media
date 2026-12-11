@@ -1,5 +1,15 @@
 [
   {
+    "id": "a-20261211-1006-ep5r",
+    "at": "2026-12-11T10:06:00Z",
+    "kind": "render",
+    "title": "App Andar Se Ep 5 reel rendered for review",
+    "detail": "OTP rate limiting, 43.6 s, hosted at 2026-12/app_andar_se_ep5_otp_rate_limit.mp4. Waiting for Raj to review; nothing scheduled.",
+    "job": "J-0036",
+    "by": "claude",
+    "where": "chat"
+  },
+  {
     "id": "a-20261211-0958-ep6v",
     "at": "2026-12-11T09:58:00Z",
     "kind": "voice",

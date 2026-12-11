@@ -2120,16 +2120,21 @@
     "series": "app-andar-se",
     "episode": 5,
     "episode_label": "Ep 5",
-    "stage": "storyboard",
+    "stage": "review",
     "status": "review",
     "created": "2026-12-10T10:26:46Z",
     "updated": "2026-12-10T10:26:46Z",
     "footage": "chat",
     "brief": "Concept: Rate limiting. Comment keyword OTP. Target about 46 s, mini Indian town 3D world like Ep 1.\n\n## Why these are built this way (from your Instagram numbers, Sept–Dec 2026)\n- Your two biggest reels, Decoy Case 1 (Tesla, 43 lakh views) and Case 2 (Apple Store, 31 lakh), open on something everyone has seen plus a \"kyun?\" with a surprising answer. People watched 28–35 s and only 28–31% skipped.\n- Recent reels lost people early: GTA 6 (41–50% skip), AI se app banaya (61% skip, 8.7 s watch). Their hooks were about news or a tool, and needed context before the payoff.\n- Decoy Case 3 held best of all (20% skip, 35 s watch) but got only 7.4k views and 11 shares. It was a Trial Reel with no share trigger. So every script here ends with \"bhejo us dost ko jo…\".\n- Uber system design Parts 1–2 (44k and 39k) worked because of real numbers rolling on screen; these scripts use real, checked numbers wherever they exist.\n- Rules applied: hook from the viewer's own life in 2 s; an open loop by 5 s that is paid off later; the concept's name only after the story; 40–46 s (WhatsApp Ep 1 runs 66 s); a share line naming a type of friend; the comment keyword last.",
     "script": "# App Andar Se Ep 5: 'Try again after 30 minutes' (OTP rate limiting)\n**Length:** about 46 s · **Format:** faceless 3D, mini Indian town world · **Voice:** ElevenLabs Rajesh (generate once)\n**Concept:** Rate limiting · **Comment keyword:** OTP\n\n## Beats\n1. **0–4 s · Hook**: \"Paanch baar OTP maanga, app bola: 30 minute baad aana. Naraz hai?\"  \n   [Phone buzzes 5 times, angry red banner 'Try again after 30 min', face-palm emoji]\n2. **4–9 s · Open loop**: \"Nahi. Woh aapko ek hacker se bacha raha hai. Kaise, woh last mein.\"  \n   [Hooded bot silhouette appears behind the phone, then hides]\n3. **9–13 s · The math**: \"OTP 6 digit ka hota hai. Matlab kul 10 lakh combination.\"  \n   [Digit wheels spin 000000 to 999999, counter '10,00,000']\n4. **13–20 s · The attack**: \"Unlimited try mile, toh ek bot har second hazaaron guess maarke kuch hi minute mein OTP pakad le.\"  \n   [Bot fires guesses like a machine gun, wheels blur, green 'MATCH' flashes]\n5. **20–25 s · The limit**: \"Isliye app ginti karta hai. Kitni request, kitne galat try. Limit cross, darwaza band.\"  \n   [A counter next to a gate ticks 1…5, gate slams shut with a 30-min timer]\n6. **25–32 s · Hidden cost**: \"Aur har OTP SMS ka company ko paisa lagta hai. Bot lakhon mangwaye, toh bill bhi lakhon ka.\"  \n   [Coins fly out with every SMS bubble, bill scroll unrolls]\n7. **32–36 s · Concept name**: \"Isko kehte hain rate limiting. Ek time mein sirf itni request.\"  \n   ['RATE LIMIT' card, a tap that drips only so fast]\n8. **36–40 s · Twist (pays the open loop)**: \"Toh woh 30 minute ka wait? Saza nahi, aapki security hai.\"  \n   [Back to the red banner, it turns into a shield]\n9. **40–46 s · CTA + share**: \"Comment karo OTP, aur bhejo us dost ko jo OTP aane se pehle Resend daba deta hai.\"  \n   [Comment card typing OTP, + Follow]\n\n## Why it will hold\n- Every viewer has hit this exact banner, so recognition in 2 s.\n- A villain (the bot) by second 5 gives a reason to stay.\n- The '10 lakh combinations' maths is a quick wow number.\n- Reframe ending (punishment → protection) loops back to the first frame for rewatches.\n- About 46 s. Ep 1 runs 66 s; your top reels are watched for 27–35 s on average, so shorter keeps more people to the payoff.\n\n## Fact sheet (checked 10 Dec 2026)\n- A 6-digit numeric OTP has 10^6 = 10,00,000 possible values.\n- Without attempt limits, an automated attacker can try many codes; limiting OTP requests and wrong attempts per number/device/time window is standard practice (OWASP guidance on brute-force and SMS abuse).\n- Sending SMS costs the business per message; mass OTP requests by bots (SMS pumping / toll fraud) are a known abuse, which is another reason for limits.\n- The '30 minutes' is an example lockout shown in many apps; the exact window differs by app. 'Kuch hi minute' assumes a bot making thousands of guesses per second with no limits.\n\n## Caption\nPaanch baar OTP maanga aur app bola 'try after 30 min'? 😤 Asli wajah suno. App Andar Se Ep 5. Comment karo OTP 👇\n\n#otp #cybersecurity #systemdesign #techhindi #appandarse\n\n## VOICEOVER (paste into ElevenLabs)\n\nPaanch baar OTP maanga, app bola: 30 minute baad aana. Naraz hai?\nNahi. Woh aapko ek hacker se bacha raha hai. Kaise, woh last mein.\nOTP 6 digit ka hota hai. Matlab kul 10 lakh combination.\nUnlimited try mile, toh ek bot har second hazaaron guess maarke kuch hi minute mein OTP pakad le.\nIsliye app ginti karta hai. Kitni request, kitne galat try. Limit cross, darwaza band.\nAur har OTP SMS ka company ko paisa lagta hai. Bot lakhon mangwaye, toh bill bhi lakhon ka.\nIsko kehte hain rate limiting. Ek time mein sirf itni request.\nToh woh 30 minute ka wait? Saza nahi, aapki security hai.\nComment karo OTP, aur bhejo us dost ko jo OTP aane se pehle Resend daba deta hai.",
-    "caption": "Paanch baar OTP maanga aur app bola 'try after 30 min'? 😤 Asli wajah suno. App Andar Se Ep 5. Comment karo OTP 👇\n\n#otp #cybersecurity #systemdesign #techhindi #appandarse",
+    "caption": "Paanch baar OTP maanga aur app bola 30 minute baad aana? 😤 Woh aapko saza nahi de raha, hacker se bacha raha hai 🔐\n\n6 digit OTP matlab sirf 10 lakh combinations. Unlimited try mile toh ek bot thodi der mein sahi OTP guess kar le. Isliye app ginti karta hai: kitni request aur kitne galat try. Limit cross, darwaza band. Aur har OTP SMS ka company ko paisa lagta hai.\n\nIsko kehte hain rate limiting. Aapka OTP kabhi lock hua? Comment karo OTP 👇\n\nAisi app ke andar ki baatein ke liye follow karo @therajeshchityal\n\n#otp #ratelimiting #cybersecurity #systemdesign #techhindi",
     "yt_title": "OTP 'Try After 30 Minutes' Kyun Bolta Hai? 😤 Asli Wajah #shorts",
-    "outputs": [],
+    "outputs": [
+      {
+        "label": "Ep 5 reel (43.6 s)",
+        "src": "https://raw.githubusercontent.com/raxx21/reels-media/main/2026-12/app_andar_se_ep5_otp_rate_limit.mp4"
+      }
+    ],
     "files": [
       {
         "kind": "audio",
@@ -2147,8 +2152,11 @@
         "at": "2026-12-11T09:45:00Z",
         "by": "claude",
         "msg": "Voiceover generated once in ElevenLabs (Rajesh voice, Eleven v4, stability 50, similarity 75), 42.5 s. Reel being built."
-      }
-    ]
+      },
+      "2026-12-11 15:36 IST: reel rendered (43.6 s, -14.5 LUFS) and sent to Raj for review. Not scheduled."
+    ],
+    "media_url": "https://raw.githubusercontent.com/raxx21/reels-media/main/2026-12/app_andar_se_ep5_otp_rate_limit.mp4",
+    "thumb_src": "media/thumb_J-0036.jpg"
   },
   "J-0037": {
     "code": "J-0037",
