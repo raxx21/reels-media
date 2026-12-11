@@ -2194,7 +2194,7 @@
     "series": "app-andar-se",
     "episode": 7,
     "episode_label": "Ep 7",
-    "stage": "script",
+    "stage": "storyboard",
     "status": "review",
     "created": "2026-12-10T10:26:46Z",
     "updated": "2026-12-10T10:26:46Z",
@@ -2204,13 +2204,16 @@
     "caption": "Pehli baar loading, doosri baar turant? ⚡ Aapka phone chupke se kya yaad rakhta hai. App Andar Se Ep 7. Comment karo CACHE 👇\n\n#tech #systemdesign #techhindi #coding #appandarse",
     "yt_title": "App Doosri Baar Turant Kyun Khulta Hai? ⚡ Phone ka Raaz #shorts",
     "outputs": [],
-    "files": [],
+    "files": [
+      "J-0038_ep7_vo_gen1.mp3"
+    ],
     "log": [
       {
         "at": "2026-12-10T10:26:46Z",
         "by": "claude",
         "msg": "Script written with the performance analysis applied (hook from daily life, open loop, concept named late, 40–50 s, share line). Waiting for your review."
-      }
+      },
+      "2026-12-11 15:40 IST: voiceover generated once in ElevenLabs (Rajesh, Eleven v4, stability 50, similarity 75), 37.1 s. Building the reel."
     ]
   },
   "J-0039": {
