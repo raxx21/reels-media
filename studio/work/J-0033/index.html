@@ -1,0 +1,353 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:SG;src:url(fonts/SpaceGrotesk.ttf);font-weight:300 700}
+@font-face{font-family:AN;src:url(fonts/Anton.ttf)}
+html,body{margin:0;padding:0;background:#000;overflow:hidden}
+#wrap{position:relative;width:1080px;height:1920px;overflow:hidden}
+canvas{display:block}
+#ov{position:absolute;inset:0;pointer-events:none;font-family:SG}
+.sub{position:absolute;left:50%;top:1490px;transform:translateX(-50%);background:rgba(14,13,13,.93);color:#f3efec;font:700 54px SG;padding:14px 30px 18px;border-radius:18px;white-space:nowrap;letter-spacing:-.5px}
+.sub b{color:#e57f26}
+.chip{position:absolute;transform:translate(-50%,-50%);font:700 40px SG;padding:12px 26px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.stamp{position:absolute;transform:translate(-50%,-50%) rotate(-6deg);font:400 92px AN;padding:10px 40px;border-radius:26px;white-space:nowrap;letter-spacing:1px;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.card{position:absolute;transform:translate(-50%,-50%);background:#fff;border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.25);font-family:SG}
+.q{position:absolute;transform:translate(-50%,-50%);font:400 420px AN;color:#e57f26;text-shadow:0 18px 0 #8a3f0c,0 30px 60px rgba(0,0,0,.35)}
+.bar{position:absolute;left:0;top:236px;height:8px;background:#e57f26}
+</style></head>
+<body><div id="wrap"><canvas id="c" width="1080" height="1920"></canvas><div id="ov"></div></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+await document.fonts.load('700 40px SG'); await document.fonts.load('40px AN');
+
+const W=1080,H=1920;
+const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(W,H,false);renderer.setPixelRatio(1);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(40,W/H,0.1,600);
+
+// sky
+function skyTex(top,bot){const c=document.createElement('canvas');c.width=4;c.height=512;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,top);gr.addColorStop(1,bot);g.fillStyle=gr;g.fillRect(0,0,4,512);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const daySky=skyTex('#5fa8dc','#cfe8f5');
+scene.background=daySky;
+scene.fog=new THREE.Fog('#cfe6f2',70,190);
+
+const hemi=new THREE.HemisphereLight('#dff1ff','#7fae5a',1.15);scene.add(hemi);
+const sun=new THREE.DirectionalLight('#fff3e0',2.6);sun.position.set(30,50,25);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,near:1,far:150});sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.03;
+scene.add(sun);scene.add(sun.target);
+
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.75,metalness:0},o));
+function mesh(geo,mat,x=0,y=0,z=0,parent=scene){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function box(w,h,d,mat,x,y,z,p){return mesh(new THREE.BoxGeometry(w,h,d),mat,x,y,z,p)}
+function rbox(w,h,d,r,mat,x,y,z,p){return mesh(new RoundedBoxGeometry(w,h,d,4,r),mat,x,y,z,p)}
+
+function textTex(lines,{w=1024,h=256,bg='#c9302c',fg='#fbf3e6',font='AN',size=150,radius=0,stroke=null,align='center'}={}){
+  const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+  if(bg){g.fillStyle=bg;if(radius){g.beginPath();g.roundRect(0,0,w,h,radius);g.fill()}else g.fillRect(0,0,w,h)}
+  g.fillStyle=fg;g.textAlign=align;g.textBaseline='middle';
+  const L=Array.isArray(lines)?lines:[lines];
+  L.forEach((s,i)=>{g.font=(font==='AN'?'':'700 ')+size+'px '+font;g.fillText(s,align==='center'?w/2:40,h/2+(i-(L.length-1)/2)*size*1.05)});
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+function sign(text,w,h,opts,x,y,z,parent=scene,ry=0){const t=textTex(text,Object.assign({w:Math.round(w*128),h:Math.round(h*128),size:Math.round(h*128*.72)},opts||{}));const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,roughness:.6}));m.position.set(x,y,z);m.rotation.y=ry;parent.add(m);return m}
+
+// ---------- ground & roads ----------
+const ground=mesh(new THREE.PlaneGeometry(400,400),M('#7cc35a'),0,0,0);ground.rotation.x=-Math.PI/2;ground.castShadow=false;
+const roadM=M('#4b4f57',{roughness:.9});const dashM=M('#f4f1ea');const curbM=M('#d9d3c7');
+function road(x,z,len,horiz){const r=box(horiz?len:6,0.06,horiz?6:len,roadM,x,0.03,z);r.castShadow=false;
+  for(let i=-len/2+1;i<len/2;i+=3){const d=box(horiz?1.4:0.25,0.07,horiz?0.25:1.4,dashM,horiz?x+i:x,0.04,horiz?z:z+i);d.castShadow=false}
+  for(const s of[-1,1]){const cb=box(horiz?len:0.4,0.18,horiz?0.4:len,curbM,horiz?x:x+s*3.2,0.09,horiz?z+s*3.2:z);cb.castShadow=false}}
+road(0,-10,60,false);road(0,2,120,true);
+
+// ---------- props ----------
+const leafM=[M('#4cae4c'),M('#5cbf4a'),M('#3f9e47')];const trunkM=M('#8a5a36');
+function tree(x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);scene.add(g);
+  mesh(new THREE.CylinderGeometry(.25,.35,2,8),trunkM,0,1,0,g);
+  mesh(new THREE.IcosahedronGeometry(1.7,1),leafM[(Math.abs(x*7+z*3)|0)%3],0,3.2,0,g);
+  mesh(new THREE.IcosahedronGeometry(1.2,1),leafM[(Math.abs(x*3+z)|0)%3],0.9,2.6,0.4,g);return g}
+function lamp(x,z){box(.18,3.6,.18,M('#2b2e35'),x,1.8,z);box(.9,.18,.3,M('#2b2e35'),x+.35,3.6,z)}
+const skinM=[M('#c68a5f'),M('#a86d45'),M('#d9a27a')];const hairM=M('#241b17');
+function person(x,z,shirt,ry=0,parent=scene,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;g.scale.setScalar(s);parent.add(g);
+  mesh(new THREE.CylinderGeometry(.22,.22,.8,10),M('#2f3a56'),0,.4,0,g);
+  mesh(new THREE.CapsuleGeometry(.36,.55,4,12),M(shirt),0,1.25,0,g);
+  mesh(new THREE.SphereGeometry(.34,16,12),skinM[(Math.abs(x*5)|0)%3],0,2.05,0,g);
+  const h=mesh(new THREE.SphereGeometry(.35,16,8,0,Math.PI*2,0,Math.PI/2.2),hairM,0,2.1,0,g);return g}
+function cloud(x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);scene.add(g);const m=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:1,emissive:'#ffffff',emissiveIntensity:.35});
+  [[0,0,0,2.2],[2,-.3,0,1.6],[-2,-.4,0,1.5],[1,.9,0,1.5],[-1,.7,0,1.4]].forEach(([a,b,c,r])=>{const m2=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),m);m2.position.set(a,b,c);g.add(m2)});return g}
+
+// house
+function house(x,z,body,roof='#c9302c',ry=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);
+  box(6,4.2,5,M(body),0,2.1,0,g);box(6.3,.35,5.3,M('#efe8dc'),0,4.3,0,g);box(6,.5,5,M('#efe8dc'),0,.25,0,g);
+  // flat roof parapet house (like ep1)
+  box(5.2,1.1,4.2,M(body),0,5,0,g);box(5.4,.25,4.4,M('#efe8dc'),0,5.65,0,g);
+  const winM=M('#8fd0ea',{roughness:.2,metalness:.1});const frM=M('#f7f2ea');
+  for(const wx of[-1.6,1.6]){box(1.4,1.2,.12,frM,wx,2.6,2.52,g);box(1.15,.95,.14,winM,wx,2.6,2.55,g)}
+  box(1.2,2.1,.14,M('#8a4b2a'),0,1.15,2.52,g);
+  // balcony rail
+  for(let i=-2.6;i<=2.6;i+=.45)box(.08,.6,.08,frM,i,4.75,2.4,g);box(5.6,.1,.1,frM,0,5.05,2.4,g);
+  return g}
+// cinema / booking server
+function cinema(x,z){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+  box(12,7,8,M('#f3eadb'),0,3.5,0,g);
+  // gabled red roof
+  const sh=new THREE.Shape();sh.moveTo(-6.8,0);sh.lineTo(0,3.4);sh.lineTo(6.8,0);sh.lineTo(-6.8,0);
+  const rg=new THREE.ExtrudeGeometry(sh,{depth:9,bevelEnabled:false});const roof=mesh(rg,M('#d4382f'),0,7,-4.5,g);
+  box(12.4,.5,8.4,M('#b62d26'),0,7.05,0,g);
+  // columns
+  for(const cx of[-5,-3,3,5])mesh(new THREE.CylinderGeometry(.32,.32,5,14),M('#fbf6ee'),cx,2.5,4.4,g);
+  box(12.6,.6,1.6,M('#fbf6ee'),0,5.2,4.4,g);
+  // marquee sign
+  const s=sign('BOOKING SERVER',10.6,1.7,{bg:'#c9302c',fg:'#fbf3e6'},0,6.15,4.62,g);
+  // doors
+  box(2.4,3.4,.2,M('#7a3f22'),0,1.7,4.05,g);
+  for(const wx of[-4,4]){box(1.6,1.6,.15,M('#f7f2ea'),wx,3.4,4.05,g);box(1.3,1.3,.17,M('#8fd0ea',{roughness:.2}),wx,3.4,4.08,g)}
+  // posters
+  const p1=new THREE.Mesh(new THREE.PlaneGeometry(1.4,2),new THREE.MeshStandardMaterial({map:textTex(['NOW','SHOWING'],{w:256,h:366,bg:'#1d2a44',fg:'#f2c14e',size:70})}));p1.position.set(-2,1.8,4.07);g.add(p1);
+  const p2=p1.clone();p2.position.x=2;g.add(p2);
+  // ticket counter in front
+  const k=new THREE.Group();k.position.set(0,0,7.2);g.add(k);
+  return g}
+function tower(x,z){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const tm=M('#9aa1aa',{metalness:.4,roughness:.5});
+  for(const [a,b] of [[-1,-1],[1,-1],[-1,1],[1,1]]){const l=mesh(new THREE.CylinderGeometry(.08,.08,16,6),tm,a*.8,8,b*.8,g);l.rotation.z=-a*0.05;l.rotation.x=b*0.05}
+  for(let y=1;y<16;y+=2){box(1.7-y*.03,.06,.06,tm,0,y,.8,g);box(1.7-y*.03,.06,.06,tm,0,y,-.8,g);box(.06,.06,1.7-y*.03,tm,.8,y,0,g);box(.06,.06,1.7-y*.03,tm,-.8,y,0,g)}
+  mesh(new THREE.SphereGeometry(.28,12,8),M('#ff4d42',{emissive:'#ff4d42',emissiveIntensity:1.5}),0,16.3,0,g);
+  const dish=mesh(new THREE.CylinderGeometry(.6,.6,.2,16),M('#f0f0f0'),.9,13,0,g);dish.rotation.z=Math.PI/2;return g}
+
+// phones
+function phoneScreen(state){const c=document.createElement('canvas');c.width=540;c.height=1080;const g=c.getContext('2d');paintScreen(g,state);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return {tex:t,c,g}}
+const ORANGE='#e57f26';
+function paintScreen(g,st){
+  g.fillStyle='#121417';g.fillRect(0,0,540,1080);
+  if(st.mode==='upi'){
+    g.fillStyle='#f3efec';g.font='700 34px SG';g.textAlign='left';g.fillText('Pay to Cinema',40,110);
+    g.fillStyle='#8d8a88';g.font='500 26px SG';g.fillText('1 ticket · Seat F7',40,150);
+    g.fillStyle='#f3efec';g.font='700 96px SG';g.textAlign='center';g.fillText('₹250',270,320);
+    g.fillStyle='#1f2329';g.beginPath();g.roundRect(40,420,460,240,26);g.fill();
+    g.fillStyle='#8d8a88';g.font='600 28px SG';g.fillText('ENTER UPI PIN',270,480);
+    for(let i=0;i<6;i++){g.beginPath();g.arc(120+i*60,570,14,0,7);if(i<st.pin){g.fillStyle='#f3efec';g.fill()}else{g.strokeStyle='#5a5d63';g.lineWidth=4;g.stroke()}}
+    g.fillStyle='#f2c14e';g.font='700 30px SG';g.fillText('Payment pending…',270,760);
+    // keypad
+    g.fillStyle='#2a2e35';for(let r=0;r<3;r++)for(let k=0;k<3;k++){g.beginPath();g.roundRect(60+k*150,820+r*80,120,64,14);g.fill()}
+    return}
+  // header
+  g.fillStyle='#1c1f24';g.fillRect(0,0,540,170);
+  g.fillStyle='#f3efec';g.textAlign='left';g.font='700 34px SG';g.fillText(st.title||'Night Show',36,80);
+  g.fillStyle='#8d8a88';g.font='500 24px SG';g.fillText('Today · 7:00 PM · Screen 2',36,122);
+  if(st.who){g.fillStyle=st.who==='AAP'?ORANGE:'#4f8df5';g.beginPath();g.roundRect(400,52,108,44,22);g.fill();g.fillStyle='#fff';g.font='700 22px SG';g.textAlign='center';g.fillText(st.who,454,82)}
+  // screen arc
+  g.strokeStyle='#5aa9ff';g.lineWidth=5;g.beginPath();g.moveTo(90,230);g.quadraticCurveTo(270,195,450,230);g.stroke();
+  g.fillStyle='#6b7280';g.font='600 18px SG';g.textAlign='center';g.fillText('SCREEN THIS WAY',270,262);
+  const rows='ABCDEFGHIJ',cols=10,s=36,gap=8,x0=(540-cols*(s+gap))/2+4,y0=300;
+  for(let r=0;r<10;r++){g.fillStyle='#6b7280';g.font='600 18px SG';g.textAlign='center';g.fillText(rows[r],x0-20,y0+r*(s+gap)+24);
+    for(let k=0;k<cols;k++){const x=x0+k*(s+gap)+(k>=5?6:0),y=y0+r*(s+gap);
+      let col='#3b4048',fill=false;
+      const key=rows[r]+(k+1);
+      if(st.full){col=(st.free===key)?'#4ade80':'#3b4048';fill=true;if(st.free!==key){g.fillStyle='#2a2e35';g.beginPath();g.roundRect(x,y,s,s,7);g.fill();continue}}
+      if(!st.full){if(st.taken&&st.taken.includes(key)){g.fillStyle='#2a2e35';g.beginPath();g.roundRect(x,y,s,s,7);g.fill();continue}}
+      if(key==='F7'&&st.f7){const f=st.f7;
+        if(f==='sel'){g.shadowColor=ORANGE;g.shadowBlur=28;g.fillStyle=ORANGE;g.beginPath();g.roundRect(x-3,y-3,s+6,s+6,9);g.fill();g.shadowBlur=0;g.fillStyle='#fff';g.font='700 15px SG';g.fillText('F7',x+s/2,y+s/2+5);continue}
+        if(f==='grey'){g.fillStyle='#55595f';g.beginPath();g.roundRect(x,y,s,s,7);g.fill();g.strokeStyle='#8d8a88';g.lineWidth=2;g.beginPath();g.moveTo(x+8,y+8);g.lineTo(x+s-8,y+s-8);g.moveTo(x+s-8,y+8);g.lineTo(x+8,y+s-8);g.stroke();continue}
+        if(f==='green'){g.shadowColor='#4ade80';g.shadowBlur=30;g.fillStyle='#4ade80';g.beginPath();g.roundRect(x-3,y-3,s+6,s+6,9);g.fill();g.shadowBlur=0;g.fillStyle='#0b2a17';g.font='700 15px SG';g.fillText('F7',x+s/2,y+s/2+5);continue}
+        if(f==='lock'){g.fillStyle=ORANGE;g.beginPath();g.roundRect(x,y,s,s,7);g.fill();g.fillStyle='#fff';g.fillRect(x+10,y+17,16,12);g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(x+18,y+17,6,Math.PI,0);g.stroke();continue}}
+      g.strokeStyle=col;g.lineWidth=3;g.beginPath();g.roundRect(x+1.5,y+1.5,s-3,s-3,7);g.stroke()}}
+  if(st.free&&st.full){/* blink halo */}
+  // bottom bar
+  g.fillStyle='#1c1f24';g.fillRect(0,800,540,280);
+  if(st.banner){g.fillStyle=st.bannerBg||'#ff4d42';g.beginPath();g.roundRect(40,830,460,80,18);g.fill();g.fillStyle='#fff';g.font='700 32px SG';g.textAlign='center';g.fillText(st.banner,270,882)}
+  g.fillStyle=st.pay===false?'#3b4048':ORANGE;g.beginPath();g.roundRect(40,940,460,96,22);g.fill();
+  g.fillStyle='#fff';g.font='700 36px SG';g.textAlign='center';g.fillText(st.payText||'Pay ₹250',270,1002);
+}
+function phone(x,y,z,state,parent=scene,s=1){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);parent.add(g);
+  rbox(2.3,4.7,.28,.16,M('#15171b',{metalness:.5,roughness:.3}),0,0,0,g);
+  const sc=phoneScreen(state);const scr=new THREE.Mesh(new THREE.PlaneGeometry(2.08,4.16),new THREE.MeshBasicMaterial({map:sc.tex,toneMapped:false}));scr.position.z=.15;g.add(scr);
+  g.userData.sc=sc;g.userData.set=(st)=>{paintScreen(sc.g,st);sc.tex.needsUpdate=true};
+  // pedestal ring like ep1
+  const ring=mesh(new THREE.TorusGeometry(1.5,.07,8,48),new THREE.MeshStandardMaterial({color:'#ffffff',emissive:'#ffffff',emissiveIntensity:.6}),0,-2.9,0,g);ring.rotation.x=Math.PI/2;
+  const disc=mesh(new THREE.CylinderGeometry(.9,.9,.08,32),M('#2f6fdc',{emissive:'#2f6fdc',emissiveIntensity:.4}),0,-2.85,0,g);
+  return g}
+
+function finger(ph,col){const g=new THREE.Group();g.name='finger';ph.add(g);g.position.set(.42,-.55,.75);g.rotation.set(-.5,0,.35);
+  mesh(new THREE.CapsuleGeometry(.17,.9,6,12),skinM[2],0,0,0,g);mesh(new THREE.CapsuleGeometry(.36,.5,6,12),skinM[2],.05,-.9,-.1,g);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.33,.05,8,40),new THREE.MeshBasicMaterial({color:col,toneMapped:false}));ring.name='finger';ring.position.set(.28,0,.17);ph.add(ring);
+  const ring2=new THREE.Mesh(new THREE.TorusGeometry(.55,.03,8,40),new THREE.MeshBasicMaterial({color:col,toneMapped:false,transparent:true,opacity:.6}));ring2.name='finger';ring2.position.set(.28,0,.17);ph.add(ring2)}
+// scooter with rider + envelope
+function envelope(parent,x,y,z,s=1,color='#f7f4ee'){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);parent.add(g);
+  box(1.4,.9,.08,M(color),0,0,0,g);const fl=new THREE.Shape();fl.moveTo(-.7,.45);fl.lineTo(0,-.05);fl.lineTo(.7,.45);
+  const f=new THREE.Mesh(new THREE.ShapeGeometry(fl),M('#e6e0d4'));f.position.z=.05;g.add(f);
+  mesh(new THREE.CircleGeometry(.13,20),M(ORANGE,{emissive:ORANGE,emissiveIntensity:.4}),0,.05,.06,g);return g}
+function scooter(x,z,ry,shirt,parent=scene){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;parent.add(g);
+  const yel=M('#f2c14e');rbox(.9,.7,2.2,.2,yel,0,.75,0,g);rbox(.7,1.2,.4,.15,yel,0,1.2,.95,g);
+  for(const wz of[-.8,.85]){const w=mesh(new THREE.TorusGeometry(.32,.14,8,16),M('#222'),0,.42,wz,g);w.rotation.y=Math.PI/2}
+  box(.9,.1,.1,M('#333'),0,1.85,1.05,g);
+  box(1,.8,.8,M('#c9302c'),0,1.5,-.95,g); // carrier box
+  const p=person(0,-.1,shirt,0,g,.85);p.position.y=.55;
+  return g}
+function key3d(parent,x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);parent.add(g);const gm=M('#f2c14e',{metalness:.35,roughness:.3,emissive:'#7a5208',emissiveIntensity:.4});
+  mesh(new THREE.TorusGeometry(.35,.12,10,24),gm,-.7,0,0,g);box(1.3,.18,.14,gm,.2,0,0,g);box(.16,.35,.14,gm,.65,-.2,0,g);box(.16,.25,.14,gm,.35,-.15,0,g);return g}
+function padlock(parent,x,y,z,s=1,open=false){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);parent.add(g);
+  const gm=M('#f2b53c',{metalness:.35,roughness:.32,emissive:'#6a4405',emissiveIntensity:.35});const sm=M('#dfe3e8',{metalness:.4,roughness:.25});
+  rbox(1.6,1.3,.6,.18,gm,0,0,0,g);
+  const sh=new THREE.Group();sh.position.y=.65;g.add(sh);
+  const arc=mesh(new THREE.TorusGeometry(.5,.12,10,24,Math.PI),sm,0,.55,0,sh);
+  mesh(new THREE.CylinderGeometry(.12,.12,.6,10),sm,-.5,.25,0,sh);mesh(new THREE.CylinderGeometry(.12,.12,.6,10),sm,.5,.25,0,sh);
+  if(open){sh.position.y=1.15;sh.position.x=.5;sh.rotation.y=-Math.PI/2.6}
+  mesh(new THREE.CylinderGeometry(.13,.13,.1,16),M('#2a1c06'),0,.05,.31,g).rotation.x=Math.PI/2;
+  box(.08,.3,.1,M('#2a1c06'),0,-.17,.31,g);
+  return g}
+function timerRing(parent,x,y,z,frac,col,r=1.6){const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);
+  const bg=new THREE.Mesh(new THREE.TorusGeometry(r,.12,8,64),new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.25}));g.add(bg);
+  if(frac>0){const fg=new THREE.Mesh(new THREE.TorusGeometry(r,.16,8,64,Math.PI*2*frac),new THREE.MeshBasicMaterial({color:col,toneMapped:false}));fg.rotation.z=Math.PI/2;g.add(fg)}
+  return g}
+function ticket(parent,x,y,z,s=1,label='F7'){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);parent.add(g);
+  const t=textTex(['ADMIT ONE','SEAT '+label],{w:640,h:300,bg:'#f2c14e',fg:'#2a1c06',font:'AN',size:110,radius:30});
+  const m=new THREE.Mesh(new RoundedBoxGeometry(3.2,1.5,.06,3,.12),[M('#f2c14e'),M('#f2c14e'),M('#f2c14e'),M('#f2c14e'),new THREE.MeshStandardMaterial({map:t,roughness:.5}),M('#e0ad3a')]);m.castShadow=true;g.add(m);return g}
+
+// ---------- build town ----------
+const houseA=house(-8.5,-6,'#f2c9a0');const houseD=house(8.5,-6,'#bfe3d6');
+const cin=cinema(0,-21);
+tower(-9,-30);
+sign('AAP',1.6,.7,{bg:'#fff',fg:ORANGE,font:'SG',size:60,radius:40},-8.5,6.2,-3.4);
+sign('DOST',1.9,.7,{bg:'#fff',fg:'#2f6fdc',font:'SG',size:60,radius:40},8.5,6.2,-3.4);
+const phA=phone(-8.5,9.6,-6,{who:'AAP',f7:'sel',taken:['C4','C5','D6','E2','G8','H3','H4']});
+const phD=phone(8.5,9.6,-6,{who:'DOST',f7:'sel',taken:['C4','C5','D6','E2','G8','H3','H4']});
+[[-17,-14],[17,-14],[-6,-27],[8,-29],[-18,4],[18,6],[-14,-22],[14,-21],[-22,-8],[23,-3],[6,10],[-7,11]].forEach(([x,z],i)=>tree(x,z,0.9+((i*37)%5)/10));
+[[-4,-12],[4,-12],[-4,-2],[4,-2]].forEach(([x,z])=>lamp(x,z));
+person(-6.5,-1.5,'#e57f26',0.4);person(6,-2,'#2f6fdc',-0.3);person(-3.5,-14,'#7a4fd1',0.2);person(3.6,-15,'#ff4d42',-0.5);person(1.5,-13,'#3aa56b',0);
+cloud(-14,26,-40,1.6);cloud(16,30,-50,1.9);cloud(4,22,-30,1.2);cloud(-25,20,-20,1.3);
+// side buildings for density
+for(const [x,z,c] of [[-20,-20,'#e9d6b8'],[21,-24,'#d8e2ef'],[-22,-34,'#f0c6b4'],[22,-36,'#e9e3c9']]){box(7,6,6,M(c),x,3,z);box(7.3,.3,6.3,M('#efe8dc'),x,6.1,z);}
+
+// counter kiosk (server window) in front of cinema
+const kiosk=new THREE.Group();kiosk.position.set(0,0,-11.5);scene.add(kiosk);
+box(4.2,2.6,2.2,M('#c9302c'),0,1.3,0,kiosk);box(4.6,.3,2.6,M('#fbf6ee'),0,2.75,0,kiosk);
+box(2.4,1,.1,M('#1d2a44',{emissive:'#1d2a44'}),0,1.7,1.12,kiosk);
+sign('TICKETS',3.6,.7,{bg:'#fbf6ee',fg:'#c9302c',font:'AN',size:72},0,3.35,0.2,kiosk);
+person(0,-.2,'#fbf6ee',0,kiosk,.8).position.y=.2;
+// race scooters (hidden by default)
+const scA=scooter(-1.5,-3,Math.PI,'#e57f26');const scD=scooter(1.5,-3,Math.PI,'#2f6fdc');
+const envA=envelope(scA,0,2.7,-.2,.8);const envD=envelope(scD,0,2.7,-.2,.8);envA.rotation.y=envD.rotation.y=Math.PI;envA.children[2].material=M(ORANGE,{emissive:ORANGE,emissiveIntensity:.6});envD.children[2].material=M('#2f6fdc',{emissive:'#2f6fdc',emissiveIntensity:.6});envA.children[2].scale.setScalar(2);envD.children[2].scale.setScalar(2);
+scA.visible=scD.visible=false;
+
+// ---------- cinema hall interior (far away) ----------
+const hall=new THREE.Group();hall.position.set(300,0,0);scene.add(hall);
+const hallFloor=box(40,.2,40,M('#3a1f24'),0,-.1,0,hall);
+const wallM=M('#5a2630');box(40,16,.4,wallM,0,8,-14,hall);box(.4,16,40,wallM,-15,8,0,hall);box(.4,16,40,wallM,15,8,0,hall);
+const scrn=mesh(new THREE.PlaneGeometry(22,9),new THREE.MeshBasicMaterial({color:'#bfe0ff',toneMapped:false}),0,8.5,-13.7,hall);
+const seatMap={};const seatRed=M('#c22a35',{roughness:.6});const seatDark=M('#7d1a22');
+const ROWS='ABCDEFGHIJ';
+for(let r=0;r<8;r++){const step=r*.45;box(30,step+.01,2.2,M('#3a1f24'),0,step/2,-9+r*2.2,hall);
+  for(let k=0;k<10;k++){const x=(k-4.5)*2+(k>=5?.8:-.8)-0;const z=-9+r*2.2;const sg=new THREE.Group();sg.position.set(x,step,z);hall.add(sg);
+    const mat=seatRed.clone();rbox(1.5,.4,1.2,.12,mat,0,.7,0,sg);rbox(1.5,1.4,.3,.12,mat,0,1.3,.55,sg);box(.15,.7,1.1,seatDark,-.82,.75,0,sg);box(.15,.7,1.1,seatDark,.82,.75,0,sg);
+    sg.userData.mat=mat;seatMap[ROWS[r]+(k+1)]=sg}}
+const hallLight=new THREE.PointLight('#ffd7a8',300,60,1.6);hallLight.position.set(0,14,10);hall.add(hallLight);
+const screenLight=new THREE.PointLight('#a8d4ff',200,40,1.6);screenLight.position.set(0,8,-10);hall.add(screenLight);
+const hallSpot=new THREE.SpotLight('#ffb36b',900,40,.35,.6,1.5);hall.add(hallSpot);hall.add(hallSpot.target);
+const hallProps=new THREE.Group();hall.add(hallProps);
+
+function setSeat(key,state){const s=seatMap[key];if(!s)return;const m=s.userData.mat;
+  if(state==='sel'){m.color.set(ORANGE);m.emissive.set(ORANGE);m.emissiveIntensity=.8}
+  else if(state==='grey'){m.color.set('#5b5e64');m.emissive.set('#000');m.emissiveIntensity=0}
+  else if(state==='green'){m.color.set('#4ade80');m.emissive.set('#22c55e');m.emissiveIntensity=.9}
+  else {m.color.set('#c22a35');m.emissive.set('#000');m.emissiveIntensity=0}}
+function hallReset(full=false){for(const k in seatMap)setSeat(k,full?'grey':'red');while(hallProps.children.length)hallProps.remove(hallProps.children[0])}
+
+// ---------- overlays ----------
+const ov=document.getElementById('ov');
+function O(html){ov.innerHTML=html}
+const sub=(t)=>`<div class="sub">${t}</div>`;
+
+// ---------- shots ----------
+const tmp=new THREE.Vector3();
+function look(px,py,pz,tx,ty,tz,fov=40){cam.position.set(px,py,pz);cam.fov=fov;cam.updateProjectionMatrix();cam.lookAt(tx,ty,tz)}
+function inHall(on){scene.background=on?new THREE.Color('#1a0d12'):daySky;scene.fog=on?null:new THREE.Fog('#cfe6f2',70,190);sun.intensity=on?0:2.6;hemi.intensity=on?.25:1.15}
+const base={taken:['C4','C5','D6','E2','G8','H3','H4']};
+function hallSeatShot(extra){const p=seatMap.F7.getWorldPosition(new THREE.Vector3()).sub(hall.position);
+  hallSpot.position.set(300+p.x,p.y+16,p.z+6);hallSpot.target.position.set(300+p.x,p.y,p.z);return p}
+const shots=[
+ // 1 hook: two phones, same seat, two fingers
+ ()=>{inHall(false);phA.userData.set({...base,who:'AAP',f7:'sel'});phD.userData.set({...base,who:'DOST',f7:'sel'});
+  phA.scale.setScalar(.82);phD.scale.setScalar(.82);
+  phA.position.set(-1.05,24.4,-6);phD.position.set(1.05,19.9,-6);phA.rotation.set(0,.12,.04);phD.rotation.set(0,-.12,-.04);
+  finger(phA,ORANGE);finger(phD,'#4f8df5');
+  look(0,22.2,7.3,0,22.15,-6,40);
+  O(`<div class="chip" style="left:300px;top:330px;background:#e57f26;color:#fff">AAP · 7:00:00.000</div><div class="chip" style="left:780px;top:1290px;background:#2f6fdc;color:#fff">DOST · 7:00:00.000</div>`+sub('Same seat, <b>same second</b>,'))},
+ // 2 question slam
+ ()=>{inHall(false);phA.userData.set({...base,who:'AAP',f7:'sel'});phD.userData.set({...base,who:'DOST',f7:'sel'});
+  phA.scale.setScalar(.82);phD.scale.setScalar(.82);
+  phA.position.set(-1.3,24.2,-6.6);phD.position.set(1.3,20.1,-6.6);phA.rotation.set(.05,.35,.1);phD.rotation.set(-.05,-.35,-.1);
+  look(0,22.2,7.6,0,22.15,-6,40);
+  O(`<div class="q" style="left:540px;top:900px">?</div>`+sub('Seat <b>kisko</b> milegi?'))},
+ // 3 open loop
+ ()=>{inHall(true);hallReset();for(const k of base.taken)setSeat(k,'grey');setSeat('F7','sel');
+  const p=hallSeatShot();look(300+p.x-2.5,p.y+14,p.z+12,300+p.x-.3,p.y,p.z-1,40);
+  O(`<div class="stamp" style="left:540px;top:520px;background:#ff4d42;color:#fff">AAPKE SAATH HO CHUKA HAI</div><div class="chip" style="left:820px;top:1150px;background:#0e0d0d;color:#f2c14e">TICK · TICK · TICK</div>`+sub('<b>aapke saath</b> ho chuka hai.'))},
+ // 4 town reveal
+ ()=>{inHall(false);phA.position.set(-8.5,9.6,-6);phD.position.set(8.5,9.6,-6);phA.rotation.set(0,.3,0);phD.rotation.set(0,-.3,0);
+  phA.userData.set({...base,who:'AAP',f7:'sel'});phD.userData.set({...base,who:'DOST',f7:'sel'});
+  look(0,21,34,0,5,-10,50);
+  O(sub('app us pe <b>taala</b> laga deta hai.'))},
+ // 5 padlock drops on F7
+ ()=>{inHall(true);hallReset();for(const k of base.taken)setSeat(k,'grey');setSeat('F7','sel');
+  const p=hallSeatShot();padlock(hallProps,p.x,p.y+3.6,p.z+.2,1.2);
+  look(300+p.x+3,p.y+5.5,p.z+11.5,300+p.x,p.y+2.6,p.z,40);
+  O(`<div class="chip" style="left:540px;top:330px;background:#e57f26;color:#fff">HOLD · AAP</div>`+sub('Seat <b>aapke naam</b> pe hold,'))},
+ // 6 dost phone grey
+ ()=>{inHall(false);phD.userData.set({...base,who:'DOST',f7:'grey',banner:'Seat not available',pay:false,payText:'Select seats'});
+  phD.position.set(8.5,9.6,-6);phD.rotation.set(0,-.12,0);look(9.6,9.6,3.2,8.5,8.9,-6,40);
+  O(sub('baaki sabko <b>grey</b>.'))},
+ // 7 race to server
+ ()=>{inHall(false);scA.visible=scD.visible=true;scA.position.set(-1.5,0,-1);scD.position.set(1.5,0,0.4);
+  envA.scale.setScalar(1.6);envD.scale.setScalar(1.6);envA.position.y=3.4;envD.position.y=3.4;
+  look(0,7.5,10.5,0,2.2,-10,46);
+  O(`<div class="chip" style="left:360px;top:760px;background:#e57f26;color:#fff">AAP</div><div class="chip" style="left:720px;top:820px;background:#2f6fdc;color:#fff">DOST</div>`+sub('Server <b>ek ek karke</b> check karta hai.'))},
+ // 8 winner key, loser bounced
+ ()=>{inHall(false);scA.visible=scD.visible=true;scA.position.set(-1.2,0,-8.4);scD.position.set(2.8,0,-5.6);scD.rotation.y=Math.PI-.6;
+  envA.scale.setScalar(1.3);envD.scale.setScalar(1.3);
+  const k=key3d(scene,-1.2,4.6,-8.6,1.3);k.name='k8';
+  look(4.5,5.6,5,0,2.6,-9.5,42);
+  O(`<div class="chip" style="left:330px;top:560px;background:#4ade80;color:#0b2a17">PEHLE PAHUNCHA · SEAT USKI</div><div class="stamp" style="left:740px;top:1060px;background:#ff4d42;color:#fff;font-size:70px">NOT AVAILABLE</div>`+sub("Doosre ko <b>'not available'</b>."))},
+ // 9 timer running out
+ ()=>{inHall(true);hallReset();for(const k of base.taken)setSeat(k,'grey');setSeat('F7','sel');
+  const p=hallSeatShot();padlock(hallProps,p.x,p.y+3.6,p.z+.2,1.2);timerRing(hallProps,p.x,p.y+3.75,p.z+.25,.12,'#ff4d42',1.8);
+  const ph=phone(p.x-2.4,p.y+5.6,p.z+5,{mode:'upi',pin:0},hallProps,.5);ph.rotation.y=.35;
+  look(300+p.x+2,p.y+5.5,p.z+12,300+p.x-1,p.y+2.6,p.z,40);
+  O(`<div class="chip" style="left:600px;top:330px;background:#ff4d42;color:#fff">TIMER KHATAM HONE WALA</div><div class="chip" style="left:250px;top:600px;background:#0e0d0d;color:#f2c14e">PAYMENT IDLE</div>`+sub('Payment nahi kiya, <b>timer khatam</b>,'))},
+ // 10 lock pops, seat green
+ ()=>{inHall(true);hallReset();for(const k of base.taken)setSeat(k,'grey');setSeat('F7','green');hallSpot.color.set('#9ff0bd');
+  const p=hallSeatShot();const pl=padlock(hallProps,p.x+1.2,p.y+4.4,p.z+.2,1.2,true);pl.rotation.z=-.45;timerRing(hallProps,p.x,p.y+3.75,p.z+.25,0,'#ff4d42',1.8);
+  look(300+p.x+3,p.y+5.5,p.z+11.5,300+p.x,p.y+2.6,p.z,40);
+  O(`<div class="stamp" style="left:540px;top:420px;background:#4ade80;color:#0b2a17">SEAT WAPAS</div>`+sub('seat <b>wapas</b> sabke liye.'))},
+ // 11 housefull, one green
+ ()=>{inHall(true);hallReset(true);setSeat('F7','green');hallSpot.color.set('#9ff0bd');
+  const p=hallSeatShot();look(300+p.x,17,p.z+15,300+p.x,0,p.z-1.5,44);
+  O(`<div class="stamp" style="left:540px;top:400px;background:#0e0d0d;color:#ff4d42;border:4px solid #ff4d42">HOUSEFULL</div><div class="chip" style="left:540px;top:1210px;background:#4ade80;color:#0b2a17">1 SEAT KHAALI?!</div>`+sub('<b>Housefull</b> show mein achanak'))},
+ // 12 half done UPI
+ ()=>{inHall(false);phA.userData.set({mode:'upi',pin:3});phA.position.set(-8.5,9.6,-6);phA.rotation.set(0,.1,.04);look(-7.8,9.7,2.4,-8.5,9.0,-6,40);
+  O(`<div class="stamp" style="left:540px;top:1250px;background:#f2c14e;color:#2a1c06">ADHOORA PAYMENT</div>`+sub('Woh kisi ka <b>adhoora payment</b> tha.'))},
+ // 13 concept card
+ ()=>{inHall(false);const g=new THREE.Group();g.name='concept';scene.add(g);padlock(g,-1.6,27.2,-12,1.9);timerRing(g,1.9,27.4,-12,.62,ORANGE,1.4);
+  look(0,26,6,0,26.6,-12,42);
+  O(`<div class="stamp" style="left:540px;top:1180px;background:#e57f26;color:#fff;font-size:120px">LOCK + TIMER</div>`+sub('<b>lock with timeout</b>.'))},
+ // 14 tickets collide/tear
+ ()=>{inHall(false);const g=new THREE.Group();g.name='tix';scene.add(g);const t1=ticket(g,-.8,27.6,-12,.95);t1.rotation.set(0,.2,.3);const t2=ticket(g,.9,25.4,-12,.95);t2.rotation.set(0,-.2,-.3);
+  look(0,26.4,4,0,26.4,-12,40);
+  O(`<div class="stamp" style="left:540px;top:400px;background:#ff4d42;color:#fff">1 SEAT · 2 TICKET?</div>`+sub('ek seat <b>do logon</b> ko bik jaati.'))},
+ // 15 CTA
+ ()=>{inHall(false);look(0,10,12,0,7.5,-21,44);
+  O(`<div style="position:absolute;left:90px;right:90px;top:300px;background:#0e2a5a;border-radius:18px;padding:18px 0 14px;text-align:center;font:400 96px AN;color:#f2a53a;text-shadow:0 0 22px rgba(242,165,58,.8)">APP ANDAR SE · EP 2</div>
+  <div class="card" style="left:540px;top:1300px;width:780px;padding:22px 30px;display:flex;align-items:center;gap:22px"><div style="width:68px;height:68px;border-radius:50%;background:#e57f26;flex:none"></div><div style="flex:1"><div style="font:600 24px SG;color:#8d8a88">Add a comment…</div><div style="font:700 48px SG;color:#111">SEAT<span style="color:#e57f26">|</span></div></div><div style="font:700 30px SG;color:#fff;background:#2f6fdc;border-radius:999px;padding:12px 26px">+ Follow</div></div>`+sub('Comment karo <b>SEAT</b>'))},
+];
+function clearTemp(){for(const n of['k8','concept','tix']){const o=scene.getObjectByName(n);if(o)scene.remove(o)}
+  for(const ph of[phA,phD]){for(const c of [...ph.children])if(c.name==='finger')ph.remove(c);ph.scale.setScalar(1)}
+  scA.visible=scD.visible=false;scA.position.set(-1.5,0,-3);scD.position.set(1.5,0,-3);scD.rotation.y=Math.PI;hallSpot.color.set('#ffb36b');
+  envA.scale.setScalar(.8);envD.scale.setScalar(.8);envA.position.y=envD.position.y=2.7;
+  phA.position.set(-8.5,9.6,-6);phD.position.set(8.5,9.6,-6);phA.rotation.set(0,0,0);phD.rotation.set(0,0,0)}
+window.N=shots.length;
+window.shot=(i)=>{clearTemp();shots[i]();renderer.render(scene,cam);return true};
+window.ready=true;
+</script></body></html>

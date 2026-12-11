@@ -1,5 +1,25 @@
 [
  {
+  "id": "a-20261211-0700-ep2sb",
+  "at": "2026-12-11T06:33:38Z",
+  "kind": "storyboard",
+  "title": "App Andar Se Ep 2 storyboard ready for review",
+  "detail": "15 frames in the mini Indian town look: two phones tap F7, taala on the seat, race to the booking server, timer runs out, housefull twist, LOCK + TIMER, CTA SEAT. Timings final after the voiceover.",
+  "job": "J-0033",
+  "by": "claude",
+  "where": "chat"
+ },
+ {
+  "id": "a-20261211-0625-ep2go",
+  "at": "2026-12-11T06:25:13Z",
+  "kind": "note",
+  "title": "Ep 2 picked to go first",
+  "detail": "Script approved for voiceover. VO waits on Chrome or his mp3.",
+  "job": "J-0033",
+  "by": "claude",
+  "where": "chat"
+ },
+ {
   "id": "a-20261210-aas-scripts",
   "at": "2026-12-10T10:26:46Z",
   "kind": "script",
