@@ -2231,7 +2231,7 @@
     "series": "app-andar-se",
     "episode": 8,
     "episode_label": "Ep 8",
-    "stage": "script",
+    "stage": "storyboard",
     "status": "review",
     "created": "2026-12-10T10:26:46Z",
     "updated": "2026-12-10T10:26:46Z",
@@ -2241,13 +2241,16 @@
     "caption": "Crore log ek saath live, phir bhi buffering nahi? 🏏 Ye app ek cheez pe bharosa hi nahi karta. App Andar Se Ep 8. Comment karo LIVE 👇\n\n#cricket #jiohotstar #systemdesign #techhindi #appandarse",
     "yt_title": "Crore Log Ek Saath Live, Phir Bhi Buffering Nahi? 🏏 Kaise? #shorts",
     "outputs": [],
-    "files": [],
+    "files": [
+      "J-0039_ep8_vo_gen1.mp3"
+    ],
     "log": [
       {
         "at": "2026-12-10T10:26:46Z",
         "by": "claude",
         "msg": "Script written with the performance analysis applied (hook from daily life, open loop, concept named late, 40–50 s, share line). Waiting for your review."
-      }
+      },
+      "2026-12-11 15:54 IST: voiceover generated once in ElevenLabs (Rajesh, Eleven v4, stability 50, similarity 75), 44.0 s. Building the reel."
     ]
   },
   "J-0040": {

@@ -1,5 +1,15 @@
 [
   {
+    "id": "a-20261211-1024-ep8v",
+    "at": "2026-12-11T10:24:00Z",
+    "kind": "voice",
+    "title": "App Andar Se Ep 8 voiceover generated",
+    "detail": "ElevenLabs, Rajesh voice, Eleven v4, stability 50, similarity 75, generation 1 (44.0 s). Saved to studio/work/J-0039/.",
+    "job": "J-0039",
+    "by": "claude",
+    "where": "chat"
+  },
+  {
     "id": "a-20261211-1035-ep6r",
     "at": "2026-12-11T10:35:00Z",
     "kind": "render",
