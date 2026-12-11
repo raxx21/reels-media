@@ -1,242 +1,249 @@
 [
- {
-  "id": "a-20261211-0700-ep2sb",
-  "at": "2026-12-11T06:33:38Z",
-  "kind": "storyboard",
-  "title": "App Andar Se Ep 2 storyboard ready for review",
-  "detail": "15 frames in the mini Indian town look: two phones tap F7, taala on the seat, race to the booking server, timer runs out, housefull twist, LOCK + TIMER, CTA SEAT. Timings final after the voiceover.",
-  "job": "J-0033",
-  "by": "claude",
-  "where": "chat"
- },
- {
-  "id": "a-20261211-0625-ep2go",
-  "at": "2026-12-11T06:25:13Z",
-  "kind": "note",
-  "title": "Ep 2 picked to go first",
-  "detail": "Script approved for voiceover. VO waits on Chrome or his mp3.",
-  "job": "J-0033",
-  "by": "claude",
-  "where": "chat"
- },
- {
-  "id": "a-20261210-aas-scripts",
-  "at": "2026-12-10T10:26:46Z",
-  "kind": "script",
-  "title": "App Andar Se Eps 2–8 scripts written for review",
-  "detail": "7 scripts (J-0033 to J-0039): BookMyShow seat lock, UPI retry, IRCTC Tatkal queue, OTP limit, likes count, caching, live final. Each 41–50 s with fact sheet and caption.",
-  "job": null,
-  "by": "claude",
-  "where": "chat"
- },
- {
-  "id": "a-20261210-analysis",
-  "at": "2026-12-10T10:26:46Z",
-  "kind": "insight",
-  "title": "Why recent reels underperform",
-  "detail": "Winners (Decoy 1–2, 31–43 lakh views) open on something everyone has seen plus a surprising 'kyun'; 28–31% skip. Recent GTA and AI se app hooks were news/tool-led: 41–61% skip. Decoy 3 held best (20% skip) but had no share trigger: 11 shares. New scripts: daily-life hook, open loop, concept named late, 40–50 s, 'bhejo us dost ko' share line.",
-  "job": null,
-  "by": "claude",
-  "where": "chat"
- },
- {
-  "id": "a-mxhejkx3",
-  "at": "2026-12-10T10:16:20.391Z",
-  "kind": "note",
-  "title": "Deleted J-0031",
-  "detail": "Decoy Case 4: ₹299 recharge is the decoy (Jio vs Airtel)",
-  "job": null,
-  "by": "you",
-  "where": "site"
- },
- {
-  "id": "a-20261210-site",
-  "at": "2026-12-10T08:15:00Z",
-  "kind": "note",
-  "title": "Studio is now a website",
-  "detail": "Moved to raxx21.github.io/reels-media/studio with data in GitHub, two-way sync with chat, and a Claude inbox.",
-  "job": null,
-  "by": "claude",
-  "where": "chat"
- },
- {
-  "at": "2026-12-10T06:45:00Z",
-  "by": "claude",
-  "detail": "New pipeline, calendar with scheduling, insights, series and this activity log.",
-  "job": null,
-  "kind": "note",
-  "title": "Content Studio rebuilt",
-  "where": "chat",
-  "id": "a-20261210-17"
- },
- {
-  "at": "2026-12-10T06:14:00Z",
-  "by": "claude",
-  "detail": "YouTube Short 4:00 PM, Instagram Trial Reel 9:00 PM.",
-  "job": "J-0032",
-  "kind": "schedule",
-  "title": "App Andar Se Ep 1 scheduled for today",
-  "where": "chat",
-  "id": "a-20261210-16"
- },
- {
-  "at": "2026-12-10T05:30:00Z",
-  "by": "claude",
-  "detail": "66 s reel, mini town look, −14 LUFS. Sent in chat.",
-  "job": "J-0032",
-  "kind": "render",
-  "title": "App Andar Se Ep 1 rendered",
-  "where": "chat",
-  "id": "a-20261210-15"
- },
- {
-  "at": "2026-12-09T17:30:00Z",
-  "by": "claude",
-  "detail": "Sender and receiver houses, WhatsApp post office, courier godown, postman scooter, pigeons.",
-  "job": "J-0032",
-  "kind": "storyboard",
-  "title": "Mini Indian town storyboard approved",
-  "where": "chat",
-  "id": "a-20261209-14"
- },
- {
-  "at": "2026-12-09T16:00:00Z",
-  "by": "claude",
-  "detail": "youtube.com/shorts/KcjN2WkMRPw · instagram.com/reel/Dgu6Edez4O3",
-  "job": "J-0030",
-  "kind": "post",
-  "title": "Decoy Case 3 is live on both",
-  "where": "chat",
-  "id": "a-20261209-08"
- },
- {
-  "at": "2026-12-09T15:00:00Z",
-  "by": "claude",
-  "detail": "Dark desk and server look. Asked for a different theme and colours.",
-  "job": "J-0032",
-  "kind": "storyboard",
-  "title": "First storyboard rejected",
-  "where": "chat",
-  "id": "a-20261209-13"
- },
- {
-  "at": "2026-12-09T13:30:00Z",
-  "by": "claude",
-  "detail": "Voice Rajesh, Eleven v4, one take, 65 s.",
-  "job": "J-0032",
-  "kind": "voice",
-  "title": "Voiceover generated in ElevenLabs",
-  "where": "chat",
-  "id": "a-20261209-12"
- },
- {
-  "at": "2026-12-09T13:20:00Z",
-  "by": "claude",
-  "detail": "WhatsApp ke 3 tick: server, delivery and read acknowledgements.",
-  "job": "J-0032",
-  "kind": "script",
-  "title": "App Andar Se Ep 1 script approved",
-  "where": "chat",
-  "id": "a-20261209-11"
- },
- {
-  "at": "2026-12-09T13:00:00Z",
-  "by": "claude",
-  "detail": "Simple system-design ideas behind everyday apps. Picked idea 8, WhatsApp ticks, for Ep 1.",
-  "job": null,
-  "kind": "note",
-  "title": "New series: App Andar Se",
-  "where": "chat",
-  "id": "a-20261209-10"
- },
- {
-  "at": "2026-12-09T11:00:00Z",
-  "by": "claude",
-  "detail": "Jio ₹299 vs ₹349, Airtel dropped 1.5GB plans, 28-day validity. Parked for review.",
-  "job": "J-0031",
-  "kind": "script",
-  "title": "Decoy Case 4 script written",
-  "where": "chat",
-  "id": "a-20261209-09"
- },
- {
-  "at": "2026-12-09T05:00:00Z",
-  "by": "claude",
-  "detail": "YouTube Short 4:00 PM, Instagram Trial Reel 9:00 PM.",
-  "job": "J-0030",
-  "kind": "schedule",
-  "title": "Decoy Case 3 scheduled on Instagram and YouTube",
-  "where": "chat",
-  "id": "a-20261209-07"
- },
- {
-  "at": "2026-12-08T12:00:00Z",
-  "by": "claude",
-  "detail": "iPhone 16 128GB as the decoy. Faceless 3D reel, sent in chat.",
-  "job": "J-0030",
-  "kind": "render",
-  "title": "Decoy Case 3 rendered",
-  "where": "chat",
-  "id": "a-20261208-06"
- },
- {
-  "at": "2026-12-08T10:30:00Z",
-  "by": "claude",
-  "detail": "youtube.com/shorts/aLAZ5Rjfcv4",
-  "job": "J-0027",
-  "kind": "post",
-  "title": "AI se app banaya published on YouTube",
-  "where": "chat",
-  "id": "a-20261208-05"
- },
- {
-  "at": "2026-12-08T05:00:00Z",
-  "by": "claude",
-  "detail": "8 Dec, 4:00 PM at the best time.",
-  "job": "J-0027",
-  "kind": "schedule",
-  "title": "AI se app banaya scheduled on YouTube",
-  "where": "chat",
-  "id": "a-20261208-04"
- },
- {
-  "at": "2026-12-08T04:30:00Z",
-  "by": "claude",
-  "detail": "W-QnMmzOVbU and xC4cl6b0bqg. Delete the one with fewer views.",
-  "job": "J-0029",
-  "kind": "fix",
-  "title": "Duplicate GTA Short found",
-  "where": "chat",
-  "id": "a-20261208-03"
- },
- {
-  "at": "2026-12-07T17:25:00Z",
-  "by": "claude",
-  "detail": "Both posts later published, so the Short went up twice. Lesson: wait for Metricool's final status; YouTube can take hours.",
-  "job": "J-0029",
-  "kind": "fix",
-  "title": "YouTube upload looked stuck, so it was sent again",
-  "where": "chat",
-  "id": "a-20261207-02"
- },
- {
-  "at": "2026-12-07T14:35:00Z",
-  "by": "claude",
-  "detail": "Hosted on GitHub reels-media, sent through Metricool.",
-  "job": "J-0029",
-  "kind": "schedule",
-  "title": "GTA 6 reel scheduled as a YouTube Short",
-  "where": "chat",
-  "id": "a-20261207-01"
- },
- {
-  "at": "2026-12-07T13:30:00Z",
-  "by": "claude",
-  "detail": "Sent through Metricool.",
-  "job": "J-0029",
-  "kind": "post",
-  "title": "GTA 6 reel posted as an Instagram Trial Reel",
-  "where": "chat",
-  "id": "a-20261207-00"
- }
+  {
+    "id": "a-20261211-0737-ep2vo",
+    "at": "2026-12-11T07:37:00Z",
+    "job": "J-0033",
+    "by": "claude",
+    "msg": "Ep 2 voiceover generated once in ElevenLabs (2 takes); waiting for the mp3"
+  },
+  {
+    "id": "a-20261211-0700-ep2sb",
+    "at": "2026-12-11T06:33:38Z",
+    "kind": "storyboard",
+    "title": "App Andar Se Ep 2 storyboard ready for review",
+    "detail": "15 frames in the mini Indian town look: two phones tap F7, taala on the seat, race to the booking server, timer runs out, housefull twist, LOCK + TIMER, CTA SEAT. Timings final after the voiceover.",
+    "job": "J-0033",
+    "by": "claude",
+    "where": "chat"
+  },
+  {
+    "id": "a-20261211-0625-ep2go",
+    "at": "2026-12-11T06:25:13Z",
+    "kind": "note",
+    "title": "Ep 2 picked to go first",
+    "detail": "Script approved for voiceover. VO waits on Chrome or his mp3.",
+    "job": "J-0033",
+    "by": "claude",
+    "where": "chat"
+  },
+  {
+    "id": "a-20261210-aas-scripts",
+    "at": "2026-12-10T10:26:46Z",
+    "kind": "script",
+    "title": "App Andar Se Eps 2–8 scripts written for review",
+    "detail": "7 scripts (J-0033 to J-0039): BookMyShow seat lock, UPI retry, IRCTC Tatkal queue, OTP limit, likes count, caching, live final. Each 41–50 s with fact sheet and caption.",
+    "job": null,
+    "by": "claude",
+    "where": "chat"
+  },
+  {
+    "id": "a-20261210-analysis",
+    "at": "2026-12-10T10:26:46Z",
+    "kind": "insight",
+    "title": "Why recent reels underperform",
+    "detail": "Winners (Decoy 1–2, 31–43 lakh views) open on something everyone has seen plus a surprising 'kyun'; 28–31% skip. Recent GTA and AI se app hooks were news/tool-led: 41–61% skip. Decoy 3 held best (20% skip) but had no share trigger: 11 shares. New scripts: daily-life hook, open loop, concept named late, 40–50 s, 'bhejo us dost ko' share line.",
+    "job": null,
+    "by": "claude",
+    "where": "chat"
+  },
+  {
+    "id": "a-mxhejkx3",
+    "at": "2026-12-10T10:16:20.391Z",
+    "kind": "note",
+    "title": "Deleted J-0031",
+    "detail": "Decoy Case 4: ₹299 recharge is the decoy (Jio vs Airtel)",
+    "job": null,
+    "by": "you",
+    "where": "site"
+  },
+  {
+    "id": "a-20261210-site",
+    "at": "2026-12-10T08:15:00Z",
+    "kind": "note",
+    "title": "Studio is now a website",
+    "detail": "Moved to raxx21.github.io/reels-media/studio with data in GitHub, two-way sync with chat, and a Claude inbox.",
+    "job": null,
+    "by": "claude",
+    "where": "chat"
+  },
+  {
+    "at": "2026-12-10T06:45:00Z",
+    "by": "claude",
+    "detail": "New pipeline, calendar with scheduling, insights, series and this activity log.",
+    "job": null,
+    "kind": "note",
+    "title": "Content Studio rebuilt",
+    "where": "chat",
+    "id": "a-20261210-17"
+  },
+  {
+    "at": "2026-12-10T06:14:00Z",
+    "by": "claude",
+    "detail": "YouTube Short 4:00 PM, Instagram Trial Reel 9:00 PM.",
+    "job": "J-0032",
+    "kind": "schedule",
+    "title": "App Andar Se Ep 1 scheduled for today",
+    "where": "chat",
+    "id": "a-20261210-16"
+  },
+  {
+    "at": "2026-12-10T05:30:00Z",
+    "by": "claude",
+    "detail": "66 s reel, mini town look, −14 LUFS. Sent in chat.",
+    "job": "J-0032",
+    "kind": "render",
+    "title": "App Andar Se Ep 1 rendered",
+    "where": "chat",
+    "id": "a-20261210-15"
+  },
+  {
+    "at": "2026-12-09T17:30:00Z",
+    "by": "claude",
+    "detail": "Sender and receiver houses, WhatsApp post office, courier godown, postman scooter, pigeons.",
+    "job": "J-0032",
+    "kind": "storyboard",
+    "title": "Mini Indian town storyboard approved",
+    "where": "chat",
+    "id": "a-20261209-14"
+  },
+  {
+    "at": "2026-12-09T16:00:00Z",
+    "by": "claude",
+    "detail": "youtube.com/shorts/KcjN2WkMRPw · instagram.com/reel/Dgu6Edez4O3",
+    "job": "J-0030",
+    "kind": "post",
+    "title": "Decoy Case 3 is live on both",
+    "where": "chat",
+    "id": "a-20261209-08"
+  },
+  {
+    "at": "2026-12-09T15:00:00Z",
+    "by": "claude",
+    "detail": "Dark desk and server look. Asked for a different theme and colours.",
+    "job": "J-0032",
+    "kind": "storyboard",
+    "title": "First storyboard rejected",
+    "where": "chat",
+    "id": "a-20261209-13"
+  },
+  {
+    "at": "2026-12-09T13:30:00Z",
+    "by": "claude",
+    "detail": "Voice Rajesh, Eleven v4, one take, 65 s.",
+    "job": "J-0032",
+    "kind": "voice",
+    "title": "Voiceover generated in ElevenLabs",
+    "where": "chat",
+    "id": "a-20261209-12"
+  },
+  {
+    "at": "2026-12-09T13:20:00Z",
+    "by": "claude",
+    "detail": "WhatsApp ke 3 tick: server, delivery and read acknowledgements.",
+    "job": "J-0032",
+    "kind": "script",
+    "title": "App Andar Se Ep 1 script approved",
+    "where": "chat",
+    "id": "a-20261209-11"
+  },
+  {
+    "at": "2026-12-09T13:00:00Z",
+    "by": "claude",
+    "detail": "Simple system-design ideas behind everyday apps. Picked idea 8, WhatsApp ticks, for Ep 1.",
+    "job": null,
+    "kind": "note",
+    "title": "New series: App Andar Se",
+    "where": "chat",
+    "id": "a-20261209-10"
+  },
+  {
+    "at": "2026-12-09T11:00:00Z",
+    "by": "claude",
+    "detail": "Jio ₹299 vs ₹349, Airtel dropped 1.5GB plans, 28-day validity. Parked for review.",
+    "job": "J-0031",
+    "kind": "script",
+    "title": "Decoy Case 4 script written",
+    "where": "chat",
+    "id": "a-20261209-09"
+  },
+  {
+    "at": "2026-12-09T05:00:00Z",
+    "by": "claude",
+    "detail": "YouTube Short 4:00 PM, Instagram Trial Reel 9:00 PM.",
+    "job": "J-0030",
+    "kind": "schedule",
+    "title": "Decoy Case 3 scheduled on Instagram and YouTube",
+    "where": "chat",
+    "id": "a-20261209-07"
+  },
+  {
+    "at": "2026-12-08T12:00:00Z",
+    "by": "claude",
+    "detail": "iPhone 16 128GB as the decoy. Faceless 3D reel, sent in chat.",
+    "job": "J-0030",
+    "kind": "render",
+    "title": "Decoy Case 3 rendered",
+    "where": "chat",
+    "id": "a-20261208-06"
+  },
+  {
+    "at": "2026-12-08T10:30:00Z",
+    "by": "claude",
+    "detail": "youtube.com/shorts/aLAZ5Rjfcv4",
+    "job": "J-0027",
+    "kind": "post",
+    "title": "AI se app banaya published on YouTube",
+    "where": "chat",
+    "id": "a-20261208-05"
+  },
+  {
+    "at": "2026-12-08T05:00:00Z",
+    "by": "claude",
+    "detail": "8 Dec, 4:00 PM at the best time.",
+    "job": "J-0027",
+    "kind": "schedule",
+    "title": "AI se app banaya scheduled on YouTube",
+    "where": "chat",
+    "id": "a-20261208-04"
+  },
+  {
+    "at": "2026-12-08T04:30:00Z",
+    "by": "claude",
+    "detail": "W-QnMmzOVbU and xC4cl6b0bqg. Delete the one with fewer views.",
+    "job": "J-0029",
+    "kind": "fix",
+    "title": "Duplicate GTA Short found",
+    "where": "chat",
+    "id": "a-20261208-03"
+  },
+  {
+    "at": "2026-12-07T17:25:00Z",
+    "by": "claude",
+    "detail": "Both posts later published, so the Short went up twice. Lesson: wait for Metricool's final status; YouTube can take hours.",
+    "job": "J-0029",
+    "kind": "fix",
+    "title": "YouTube upload looked stuck, so it was sent again",
+    "where": "chat",
+    "id": "a-20261207-02"
+  },
+  {
+    "at": "2026-12-07T14:35:00Z",
+    "by": "claude",
+    "detail": "Hosted on GitHub reels-media, sent through Metricool.",
+    "job": "J-0029",
+    "kind": "schedule",
+    "title": "GTA 6 reel scheduled as a YouTube Short",
+    "where": "chat",
+    "id": "a-20261207-01"
+  },
+  {
+    "at": "2026-12-07T13:30:00Z",
+    "by": "claude",
+    "detail": "Sent through Metricool.",
+    "job": "J-0029",
+    "kind": "post",
+    "title": "GTA 6 reel posted as an Instagram Trial Reel",
+    "where": "chat",
+    "id": "a-20261207-00"
+  }
 ]
