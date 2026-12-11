@@ -2239,16 +2239,22 @@
     "series": "app-andar-se",
     "episode": 8,
     "episode_label": "Ep 8",
-    "stage": "storyboard",
+    "stage": "review",
     "status": "review",
     "created": "2026-12-10T10:26:46Z",
     "updated": "2026-12-10T10:26:46Z",
     "footage": "chat",
     "brief": "Concept: CDN and pre-scaling (vs autoscaling). Comment keyword LIVE. Target about 50 s, mini Indian town 3D world like Ep 1.\n\n## Why these are built this way (from your Instagram numbers, Sept–Dec 2026)\n- Your two biggest reels, Decoy Case 1 (Tesla, 43 lakh views) and Case 2 (Apple Store, 31 lakh), open on something everyone has seen plus a \"kyun?\" with a surprising answer. People watched 28–35 s and only 28–31% skipped.\n- Recent reels lost people early: GTA 6 (41–50% skip), AI se app banaya (61% skip, 8.7 s watch). Their hooks were about news or a tool, and needed context before the payoff.\n- Decoy Case 3 held best of all (20% skip, 35 s watch) but got only 7.4k views and 11 shares. It was a Trial Reel with no share trigger. So every script here ends with \"bhejo us dost ko jo…\".\n- Uber system design Parts 1–2 (44k and 39k) worked because of real numbers rolling on screen; these scripts use real, checked numbers wherever they exist.\n- Rules applied: hook from the viewer's own life in 2 s; an open loop by 5 s that is paid off later; the concept's name only after the story; 40–46 s (WhatsApp Ep 1 runs 66 s); a share line naming a type of friend; the comment keyword last.",
     "script": "# App Andar Se Ep 8: Crore log, ek match, zero buffering (CDN + pre-scaling)\n**Length:** about 50 s · **Format:** faceless 3D, mini Indian town world · **Voice:** ElevenLabs Rajesh (generate once)\n**Concept:** CDN and pre-scaling (vs autoscaling) · **Comment keyword:** LIVE\n\n## Beats\n1. **0–4 s · Hook**: \"Crore log ek saath live. Phir bhi buffering nahi. Kaise?\"  \n   [Stadium roar, a sea of phone screens lighting up across an India map]\n2. **4–9 s · Open loop**: \"Answer bade servers nahi hai. Ek cheez pe ye app bharosa hi nahi karta.\"  \n   ['BADE SERVERS?' chip gets crossed out]\n3. **9–14 s · The crowd**: \"Bade matches mein 5 crore se zyada log ek saath live dekh chuke hain.\"  \n   [Counter rolls past 5,00,00,000, crowd icons fill the map]\n4. **14–23 s · CDN**: \"Sab ek server se video lete toh woh pighal jaata. Isliye video har sheher ke paas wale server pe hota hai. Ye hai CDN.\"  \n   [One server melts; rewind; small boxes light up in every city, video tiles flow from the nearest box]\n5. **23–27 s · Autoscaling**: \"Normally load badhe, toh system khud naye server chalu karta hai. Autoscaling.\"  \n   [Server racks spawning one by one as a load meter rises]\n6. **27–35 s · Twist (pays the open loop)**: \"Par naya server ready hone mein dedh minute lagta hai. Aur wicket girte hi lakhon log ek saath aate hain.\"  \n   [Wicket falls, a tsunami of users hits; new server shows a 90-second loading bar, red 'TOO SLOW']\n7. **35–40 s · Pre-scaling**: \"Isliye Hotstar ki team ne bataya: woh wait nahi karte. Match se pehle hi servers taiyaar.\"  \n   [Before the match: racks already glowing, crowd arrives, meter stays green]\n8. **40–45 s · Concept name**: \"Bheed aane se pehle hall bada kar do. Isko kehte hain pre-scaling.\"  \n   ['PRE-SCALE' card, hall expands before the crowd walks in]\n9. **45–50 s · CTA + share**: \"Comment karo LIVE, aur bhejo us dost ko jo buffering pe phone patakta hai.\"  \n   [Comment card typing LIVE, + Follow]\n\n## Why it will hold\n- Cricket final hook is mass-relatable and emotional, not technical.\n- 'Ek cheez pe bharosa hi nahi karta' is a strong open loop, is paid off later.\n- Wicket-fall tsunami gives a big visual moment in the second half, where your recent reels lose people.\n- About 50 s. Ep 1 runs 66 s; your top reels are watched for 27–35 s on average, so shorter keeps more people to the payoff.\n\n## Fact sheet (checked 10 Dec 2026)\n- Hotstar's 2019 record: about 2.5 crore (25 million) concurrent viewers; 2023 ODI World Cup final peak about 5.9 crore on Disney+Hotstar; a JioHotstar India vs England T20 World Cup 2026 semi-final peak of 6.5 crore has been reported. The script says '5 crore se zyada', which all of these support.\n- Hotstar engineers (AWS re:Invent 2019 talk; summarised by the System Design newsletter) said they did not rely on autoscaling for spikes because a new server took about 90 seconds to become healthy, and pre-warmed infrastructure before big events using historical traffic.\n- Viewers returning to the home screen after a big wicket, causing a sudden spike, is the widely cited 'Dhoni out' example from Hotstar's talks; the script says 'bada wicket' to keep it general.\n- A CDN serves video from servers close to viewers; standard concept.\n\n## Caption\nCrore log ek saath live, phir bhi buffering nahi? 🏏 Ye app ek cheez pe bharosa hi nahi karta. App Andar Se Ep 8. Comment karo LIVE 👇\n\n#cricket #jiohotstar #systemdesign #techhindi #appandarse\n\n## VOICEOVER (paste into ElevenLabs)\n\nCrore log ek saath live. Phir bhi buffering nahi. Kaise?\nAnswer bade servers nahi hai. Ek cheez pe ye app bharosa hi nahi karta.\nBade matches mein 5 crore se zyada log ek saath live dekh chuke hain.\nSab ek server se video lete toh woh pighal jaata. Isliye video har sheher ke paas wale server pe hota hai. Ye hai CDN.\nNormally load badhe, toh system khud naye server chalu karta hai. Autoscaling.\nPar naya server ready hone mein dedh minute lagta hai. Aur wicket girte hi lakhon log ek saath aate hain.\nIsliye Hotstar ki team ne bataya: woh wait nahi karte. Match se pehle hi servers taiyaar.\nBheed aane se pehle hall bada kar do. Isko kehte hain pre-scaling.\nComment karo LIVE, aur bhejo us dost ko jo buffering pe phone patakta hai.",
-    "caption": "Crore log ek saath live, phir bhi buffering nahi? 🏏 Ye app ek cheez pe bharosa hi nahi karta. App Andar Se Ep 8. Comment karo LIVE 👇\n\n#cricket #jiohotstar #systemdesign #techhindi #appandarse",
+    "caption": "5 crore log ek saath live cricket dekhte hain, phir bhi buffering nahi. Kaise? 🏏\nCDN + pre-scaling: match se pehle hi servers taiyaar.\n\nComment karo LIVE 👇\nFollow @therajeshchityal for more App Andar Se\n#cricket #jiohotstar #systemdesign #techhindi #appandarse",
     "yt_title": "Crore Log Ek Saath Live, Phir Bhi Buffering Nahi? 🏏 Kaise? #shorts",
-    "outputs": [],
+    "outputs": [
+      {
+        "kind": "video",
+        "src": "https://raw.githubusercontent.com/raxx21/reels-media/main/2026-12/app_andar_se_ep8_cdn_prescaling.mp4",
+        "label": "Final reel 45s"
+      }
+    ],
     "files": [
       "J-0039_ep8_vo_gen1.mp3"
     ],
@@ -2258,8 +2264,11 @@
         "by": "claude",
         "msg": "Script written with the performance analysis applied (hook from daily life, open loop, concept named late, 40–50 s, share line). Waiting for your review."
       },
-      "2026-12-11 15:54 IST: voiceover generated once in ElevenLabs (Rajesh, Eleven v4, stability 50, similarity 75), 44.0 s. Building the reel."
-    ]
+      "2026-12-11 15:54 IST: voiceover generated once in ElevenLabs (Rajesh, Eleven v4, stability 50, similarity 75), 44.0 s. Building the reel.",
+      "2026-12-11T11:04:16Z Ep 8 reel rendered (45.1s, -14.5 LUFS), ready for review"
+    ],
+    "media_url": "https://raw.githubusercontent.com/raxx21/reels-media/main/2026-12/app_andar_se_ep8_cdn_prescaling.mp4",
+    "thumb_src": "media/thumb_J-0039.jpg"
   },
   "J-0040": {
     "code": "J-0040",
