@@ -38,8 +38,8 @@
  },
  "faceless": {
   "name": "Faceless reel",
-  "rules": "- Use the whole 9:16 screen for motion graphics. No top title tag, no centred square box.\n- No titles or headers on any screen (no section headings like \"1 GENERATIVE AI\", no name banners, no kicker lines). The visuals and the bottom subtitles carry it. Short stamps and real screenshots are fine.\n- Subtitles at the bottom, inside the profile-grid crop, so frames aren't cut.\n- Attention-holding, never static: a new frame or scene change every 1–3 s, constant motion.\n- Click sounds and rich SFX on every cut, chip and number, so people watch to the end.\n- Orange high-energy look on a dark background. Use 3D (Three.js) where a physical moment helps.\n- Use my hyperframes-faceless-reels skill when it is available.",
+  "rules": "- Use the whole 9:16 screen for motion graphics. No top title tag, no centred square box.\n- No titles or headers on any screen (no section headings like \"1 GENERATIVE AI\", no name banners, no kicker lines). The visuals and the bottom subtitles carry it. Short stamps and real screenshots are fine.\n- Subtitles at the bottom, inside the profile-grid crop, so frames aren't cut.\n- Attention-holding, never static: a new frame or scene change every 1–3 s, constant motion.\n- Click sounds and rich SFX on every cut, chip and number, so people watch to the end.\n- Orange high-energy look on a dark background. Use 3D (Three.js) where a physical moment helps.\n- Use my hyperframes-faceless-reels skill when it is available.\n- Keep a dark palette in every scene of a faceless 3D reel: night or dark interiors, dark ground, roads and buildings, with glow only on the key elements. No bright, washed-out daylight or cream scenes anywhere in the reel; they hurt the eyes and lose viewers.",
   "summary": "An ElevenLabs voiceover turned into full-screen orange motion graphics with bottom subtitles and rich sound.",
-  "updated": "2026-11-03T16:30:00Z"
+  "updated": "2026-12-11T08:18:47Z"
  }
 }
