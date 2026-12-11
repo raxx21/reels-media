@@ -2165,16 +2165,21 @@
     "series": "app-andar-se",
     "episode": 6,
     "episode_label": "Ep 6",
-    "stage": "storyboard",
+    "stage": "review",
     "status": "review",
     "created": "2026-12-10T10:26:46Z",
     "updated": "2026-12-10T10:26:46Z",
     "footage": "chat",
     "brief": "Concept: Eventual consistency (replicas). Comment keyword LIKE. Target about 41 s, mini Indian town 3D world like Ep 1.\n\n## Why these are built this way (from your Instagram numbers, Sept–Dec 2026)\n- Your two biggest reels, Decoy Case 1 (Tesla, 43 lakh views) and Case 2 (Apple Store, 31 lakh), open on something everyone has seen plus a \"kyun?\" with a surprising answer. People watched 28–35 s and only 28–31% skipped.\n- Recent reels lost people early: GTA 6 (41–50% skip), AI se app banaya (61% skip, 8.7 s watch). Their hooks were about news or a tool, and needed context before the payoff.\n- Decoy Case 3 held best of all (20% skip, 35 s watch) but got only 7.4k views and 11 shares. It was a Trial Reel with no share trigger. So every script here ends with \"bhejo us dost ko jo…\".\n- Uber system design Parts 1–2 (44k and 39k) worked because of real numbers rolling on screen; these scripts use real, checked numbers wherever they exist.\n- Rules applied: hook from the viewer's own life in 2 s; an open loop by 5 s that is paid off later; the concept's name only after the story; 40–46 s (WhatsApp Ep 1 runs 66 s); a share line naming a type of friend; the comment keyword last.",
     "script": "# App Andar Se Ep 6: 1,000 like ya 997? (eventual consistency)\n**Length:** about 41 s · **Format:** faceless 3D, mini Indian town world · **Voice:** ElevenLabs Rajesh (generate once)\n**Concept:** Eventual consistency (replicas) · **Comment keyword:** LIKE\n\n## Beats\n1. **0–4 s · Hook**: \"Aapke phone pe 1,000 like, dost ke phone pe 997. Kaun jhootha?\"  \n   [Two phones side by side, '1,000' vs '997', record-scratch freeze]\n2. **4–7 s · Open loop**: \"Koi nahi. Reason jaanke Instagram alag dikhega.\"  \n   [Camera dives into the heart icon]\n3. **7–12 s · Copies**: \"Instagram ka data duniya bhar ke data centers mein copy hota hai.\"  \n   [Globe spins, glowing buildings in different cities each hold the same reel card]\n4. **12–18 s · Like lands**: \"Aapka like pehle paas wale server pe likha jaata hai. Baaki copies tak thoda time lagta hai.\"  \n   [Heart drops into the nearest building, then travels as sparks to the others]\n5. **18–23 s · The gap**: \"Us beech dost doosri copy se dekhe, toh purana number. Thodi der baad sab same.\"  \n   [Friend's phone reads from a far building showing 997, sparks arrive, it flips to 1,000]\n6. **23–26 s · Concept name**: \"Isko kehte hain eventual consistency.\"  \n   ['EVENTUALLY SAME' card, all buildings blink 1,000]\n7. **26–31 s · Why choose this**: \"Kyun? Har like pe poori duniya ka wait karte, toh like button atak jaata.\"  \n   [Heart button with a spinner, users tapping and leaving, red 'LAG' chip]\n8. **31–36 s · Twist (pays the open loop)**: \"Par bank mein ye nahi chalta. Balance pehle har jagah sahi, phir jawab.\"  \n   [Bank vault, all copies lock step together, 'STRONG' stamp]\n9. **36–41 s · CTA + share**: \"Comment karo LIKE, aur bhejo us dost ko jo har minute like count refresh karta hai.\"  \n   [Comment card typing LIKE, + Follow]\n\n## Why it will hold\n- Hook is a small mystery on the viewer's own reel, with an accusation.\n- Strong contrast twist (likes vs bank balance) gives the 'aha' that makes people share.\n- Concept name only after the story.\n- About 41 s. Ep 1 runs 66 s; your top reels are watched for 27–35 s on average, so shorter keeps more people to the payoff.\n\n## Fact sheet (checked 10 Dec 2026)\n- Large social apps replicate data across data centres; Meta's TAO paper (USENIX ATC 2013) describes a geographically distributed graph store that favours availability and performance with eventual consistency for many reads.\n- Counts can also differ because of caching and delayed counters; the script's explanation is the general concept, not Instagram's exact implementation.\n- Banking ledgers use strongly consistent transactions for balances; this is the standard contrast in system-design teaching.\n- The 1,000 vs 997 numbers are an illustration; label EXAMPLE on screen.\n\n## Caption\nAapki reel pe 1,000 like, dost ke phone pe 997? 🤔 Kaun sahi hai? App Andar Se Ep 6. Comment karo LIKE 👇\n\n#instagram #systemdesign #techhindi #coding #appandarse\n\n## VOICEOVER (paste into ElevenLabs)\n\nAapke phone pe 1,000 like, dost ke phone pe 997. Kaun jhootha?\nKoi nahi. Reason jaanke Instagram alag dikhega.\nInstagram ka data duniya bhar ke data centers mein copy hota hai.\nAapka like pehle paas wale server pe likha jaata hai. Baaki copies tak thoda time lagta hai.\nUs beech dost doosri copy se dekhe, toh purana number. Thodi der baad sab same.\nIsko kehte hain eventual consistency.\nKyun? Har like pe poori duniya ka wait karte, toh like button atak jaata.\nPar bank mein ye nahi chalta. Balance pehle har jagah sahi, phir jawab.\nComment karo LIKE, aur bhejo us dost ko jo har minute like count refresh karta hai.",
-    "caption": "Aapki reel pe 1,000 like, dost ke phone pe 997? 🤔 Kaun sahi hai? App Andar Se Ep 6. Comment karo LIKE 👇\n\n#instagram #systemdesign #techhindi #coding #appandarse",
+    "caption": "Aapke phone pe 1,000 like, dost ke phone pe 997? Koi jhooth nahi bol raha 😅\n\nInstagram ka data duniya bhar ke data centers mein copy hota hai. Aapka like pehle paas wale server pe likha jaata hai, baaki copies tak pahunchne mein thoda time lagta hai. Thodi der baad sab same.\n\nIsko kehte hain eventual consistency. Har like pe poori duniya ka wait karte toh button atak jaata. Par bank mein ye nahi chalta: wahan pehle har copy sahi, phir jawab.\n\nAapne kabhi like count badalte dekha? Comment karo LIKE 👇\n\nAisi app ke andar ki baatein ke liye follow karo @therajeshchityal\n\n#instagram #eventualconsistency #systemdesign #techhindi #coding",
     "yt_title": "1000 Like ya 997? Instagram Jhooth Bolta Hai? 🤔 #shorts",
-    "outputs": [],
+    "outputs": [
+      {
+        "label": "Ep 6 reel (33.5 s)",
+        "src": "https://raw.githubusercontent.com/raxx21/reels-media/main/2026-12/app_andar_se_ep6_eventual_consistency.mp4"
+      }
+    ],
     "files": [
       "J-0037_ep6_vo_gen1.mp3"
     ],
@@ -2184,8 +2189,11 @@
         "by": "claude",
         "msg": "Script written with the performance analysis applied (hook from daily life, open loop, concept named late, 40–50 s, share line). Waiting for your review."
       },
-      "2026-12-11 15:28 IST: voiceover generated once in ElevenLabs (Rajesh, Eleven v4, stability 50, similarity 75), 32.5 s. Building the reel."
-    ]
+      "2026-12-11 15:28 IST: voiceover generated once in ElevenLabs (Rajesh, Eleven v4, stability 50, similarity 75), 32.5 s. Building the reel.",
+      "2026-12-11 16:05 IST: reel rendered (33.5 s, -13.9 LUFS) and sent to Raj for review. Not scheduled."
+    ],
+    "media_url": "https://raw.githubusercontent.com/raxx21/reels-media/main/2026-12/app_andar_se_ep6_eventual_consistency.mp4",
+    "thumb_src": "media/thumb_J-0037.jpg"
   },
   "J-0038": {
     "code": "J-0038",
