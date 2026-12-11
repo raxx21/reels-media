@@ -10,6 +10,16 @@
     "where": "chat"
   },
   {
+    "id": "a-20261211-0945-ep5v",
+    "at": "2026-12-11T09:45:00Z",
+    "kind": "voice",
+    "title": "App Andar Se Ep 5 voiceover generated",
+    "detail": "ElevenLabs Rajesh voice, Eleven v4, generated once, 42.5 s.",
+    "job": "J-0036",
+    "by": "claude",
+    "where": "chat"
+  },
+  {
     "id": "a-20261211-0940-ep3r",
     "at": "2026-12-11T09:40:00Z",
     "kind": "render",
@@ -90,22 +100,22 @@
     "where": "chat"
   },
   {
-    "id": "a-20261211-ep2look",
-    "at": "2026-12-11T07:57:21Z",
-    "kind": "insight",
-    "title": "What works in faceless reels: dark cinematic open",
-    "detail": "Decoy 3 (29.8k views, 33 s watch, 20% skip, 63 shares) opens on one big known object in a dark spotlight with a red-to-green verdict chip, moving from frame 1. Ep 1 WhatsApp trial (127 views, 5.6 s watch, 67.5% skip) opened on a bright daylight toy town with a small phone, unreadable text and nothing changing for 2.5 s. For App Andar Se: night or dark interiors, one big hero object filling the frame, a contest or verdict visible in the first second, readable chips over tiny UI text, a cut or hit every 1–2 s. Ep 2 rebuilt this way.",
-    "job": "J-0033",
-    "by": "claude",
-    "where": "chat"
-  },
-  {
     "id": "a-20261211-0805-j40s",
     "at": "2026-12-11T08:05:00Z",
     "kind": "script",
     "title": "WhatsApp ticks remake script written (J-0040)",
     "detail": "Ep 1 trial reel: 127 views, 5.6 s watch, 67.5% skip. New hook: 'Ye ek grey tick aapke dost ke phone se aata hi nahi.' Open loop with 30 din, about 40 s, share line, TICK last.",
     "job": "J-0040",
+    "by": "claude",
+    "where": "chat"
+  },
+  {
+    "id": "a-20261211-ep2look",
+    "at": "2026-12-11T07:57:21Z",
+    "kind": "insight",
+    "title": "What works in faceless reels: dark cinematic open",
+    "detail": "Decoy 3 (29.8k views, 33 s watch, 20% skip, 63 shares) opens on one big known object in a dark spotlight with a red-to-green verdict chip, moving from frame 1. Ep 1 WhatsApp trial (127 views, 5.6 s watch, 67.5% skip) opened on a bright daylight toy town with a small phone, unreadable text and nothing changing for 2.5 s. For App Andar Se: night or dark interiors, one big hero object filling the frame, a contest or verdict visible in the first second, readable chips over tiny UI text, a cut or hit every 1–2 s. Ep 2 rebuilt this way.",
+    "job": "J-0033",
     "by": "claude",
     "where": "chat"
   },

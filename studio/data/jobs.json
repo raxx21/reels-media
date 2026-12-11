@@ -2120,7 +2120,7 @@
     "series": "app-andar-se",
     "episode": 5,
     "episode_label": "Ep 5",
-    "stage": "script",
+    "stage": "storyboard",
     "status": "review",
     "created": "2026-12-10T10:26:46Z",
     "updated": "2026-12-10T10:26:46Z",
@@ -2130,12 +2130,23 @@
     "caption": "Paanch baar OTP maanga aur app bola 'try after 30 min'? 😤 Asli wajah suno. App Andar Se Ep 5. Comment karo OTP 👇\n\n#otp #cybersecurity #systemdesign #techhindi #appandarse",
     "yt_title": "OTP 'Try After 30 Minutes' Kyun Bolta Hai? 😤 Asli Wajah #shorts",
     "outputs": [],
-    "files": [],
+    "files": [
+      {
+        "kind": "audio",
+        "name": "J-0036_ep5_vo_gen1.mp3",
+        "src": "work/J-0036/J-0036_ep5_vo_gen1.mp3"
+      }
+    ],
     "log": [
       {
         "at": "2026-12-10T10:26:46Z",
         "by": "claude",
         "msg": "Script written with the performance analysis applied (hook from daily life, open loop, concept named late, 40–50 s, share line). Waiting for your review."
+      },
+      {
+        "at": "2026-12-11T09:45:00Z",
+        "by": "claude",
+        "msg": "Voiceover generated once in ElevenLabs (Rajesh voice, Eleven v4, stability 50, similarity 75), 42.5 s. Reel being built."
       }
     ]
   },
