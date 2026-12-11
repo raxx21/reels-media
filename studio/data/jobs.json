@@ -2202,16 +2202,21 @@
     "series": "app-andar-se",
     "episode": 7,
     "episode_label": "Ep 7",
-    "stage": "storyboard",
+    "stage": "review",
     "status": "review",
     "created": "2026-12-10T10:26:46Z",
     "updated": "2026-12-10T10:26:46Z",
     "footage": "chat",
     "brief": "Concept: Caching (hit, miss, stale data). Comment keyword CACHE. Target about 44 s, mini Indian town 3D world like Ep 1.\n\n## Why these are built this way (from your Instagram numbers, Sept–Dec 2026)\n- Your two biggest reels, Decoy Case 1 (Tesla, 43 lakh views) and Case 2 (Apple Store, 31 lakh), open on something everyone has seen plus a \"kyun?\" with a surprising answer. People watched 28–35 s and only 28–31% skipped.\n- Recent reels lost people early: GTA 6 (41–50% skip), AI se app banaya (61% skip, 8.7 s watch). Their hooks were about news or a tool, and needed context before the payoff.\n- Decoy Case 3 held best of all (20% skip, 35 s watch) but got only 7.4k views and 11 shares. It was a Trial Reel with no share trigger. So every script here ends with \"bhejo us dost ko jo…\".\n- Uber system design Parts 1–2 (44k and 39k) worked because of real numbers rolling on screen; these scripts use real, checked numbers wherever they exist.\n- Rules applied: hook from the viewer's own life in 2 s; an open loop by 5 s that is paid off later; the concept's name only after the story; 40–46 s (WhatsApp Ep 1 runs 66 s); a share line naming a type of friend; the comment keyword last.",
     "script": "# App Andar Se Ep 7: Doosri baar app turant kyun khulta hai? (caching)\n**Length:** about 44 s · **Format:** faceless 3D, mini Indian town world · **Voice:** ElevenLabs Rajesh (generate once)\n**Concept:** Caching (hit, miss, stale data) · **Comment keyword:** CACHE\n\n## Beats\n1. **0–3 s · Hook**: \"Pehli baar app khola: loading. Doosri baar: turant. Kaise?\"  \n   [Two timers side by side: 3 s spinner vs instant feed]\n2. **3–9 s · Open loop**: \"Kyunki phone chupke se kuch yaad rakhta hai. Aur kabhi galat yaad rakhta hai.\"  \n   [Phone winks, a tiny cupboard door inside it creaks open]\n3. **9–16 s · The cupboard**: \"Pehli baar photos internet se aati hain, aur app unhe phone ki ek almari mein rakh leta hai. Ye hai cache.\"  \n   [Photos fly in from a cloud and stack into the cupboard, 'CACHE' label]\n4. **16–20 s · Hit**: \"Doosri baar app pehle almari kholta hai. Mil gaya? Turant.\"  \n   [Cupboard opens, photos pop straight onto the screen, green 'HIT']\n5. **20–23 s · Miss**: \"Nahi mila? Internet se laao, aur rakh lo.\"  \n   [Empty shelf, red 'MISS', delivery scooter fetches it, shelf fills]\n6. **23–28 s · Servers do it too**: \"Bade servers bhi yahi karte hain: popular cheezein aapke paas rakhte hain.\"  \n   [Zoom out: city with small warehouses near homes, a big one far away]\n7. **28–35 s · Twist (pays the open loop)**: \"Par almari mein purani cheez bhi reh jaati hai. Isliye kabhi dost ki purani DP dikhti hai, refresh tak.\"  \n   [Old DP on screen, pull-to-refresh, it swaps to the new one with a pop]\n8. **35–38 s · Clear cache**: \"Clear cache dabao, almari khaali. Agli baar phir slow.\"  \n   [Cupboard emptied with a whoosh, spinner returns]\n9. **38–44 s · CTA + share**: \"Comment karo CACHE, aur bhejo us dost ko jo har problem pe app reinstall karta hai.\"  \n   [Comment card typing CACHE, + Follow]\n\n## Why it will hold\n- Hook is a before/after the viewer has seen thousands of times.\n- Cupboard metaphor keeps it non-technical; 'hit' and 'miss' land as on-screen stamps.\n- Old-DP twist is relatable and pays the 'galat yaad rakhta hai' loop.\n- About 44 s. Ep 1 runs 66 s; your top reels are watched for 27–35 s on average, so shorter keeps more people to the payoff.\n\n## Fact sheet (checked 10 Dec 2026)\n- Apps store images and data locally (disk/memory cache) to avoid re-downloading; servers and CDNs cache popular content close to users. These are standard concepts.\n- Stale cache (showing old data until it expires or is refreshed) is a known trade-off of caching.\n- Clearing an app's cache removes stored files, so the next load fetches them again.\n- Generic explanation; no claim about any one app's cache rules.\n\n## Caption\nPehli baar loading, doosri baar turant? ⚡ Aapka phone chupke se kya yaad rakhta hai. App Andar Se Ep 7. Comment karo CACHE 👇\n\n#tech #systemdesign #techhindi #coding #appandarse\n\n## VOICEOVER (paste into ElevenLabs)\n\nPehli baar app khola: loading. Doosri baar: turant. Kaise?\nKyunki phone chupke se kuch yaad rakhta hai. Aur kabhi galat yaad rakhta hai.\nPehli baar photos internet se aati hain, aur app unhe phone ki ek almari mein rakh leta hai. Ye hai cache.\nDoosri baar app pehle almari kholta hai. Mil gaya? Turant.\nNahi mila? Internet se laao, aur rakh lo.\nBade servers bhi yahi karte hain: popular cheezein aapke paas rakhte hain.\nPar almari mein purani cheez bhi reh jaati hai. Isliye kabhi dost ki purani DP dikhti hai, refresh tak.\nClear cache dabao, almari khaali. Agli baar phir slow.\nComment karo CACHE, aur bhejo us dost ko jo har problem pe app reinstall karta hai.",
-    "caption": "Pehli baar loading, doosri baar turant? ⚡ Aapka phone chupke se kya yaad rakhta hai. App Andar Se Ep 7. Comment karo CACHE 👇\n\n#tech #systemdesign #techhindi #coding #appandarse",
+    "caption": "Doosri baar app turant khulta hai. Kyun? 📦\nApp aapke phone mein ek chhoti almari rakhta hai: CACHE. Isliye kabhi dost ki purani DP dikhti hai, aur clear cache ke baad app phir slow.\n\nComment karo CACHE 👇\nFollow @therajeshchityal for App Andar Se Ep 8\n\n#tech #systemdesign #techhindi #coding #appandarse",
     "yt_title": "App Doosri Baar Turant Kyun Khulta Hai? ⚡ Phone ka Raaz #shorts",
-    "outputs": [],
+    "outputs": [
+      {
+        "src": "https://raw.githubusercontent.com/raxx21/reels-media/main/2026-12/app_andar_se_ep7_cache.mp4",
+        "label": "Ep 7 reel (38 s, 1080x1920)"
+      }
+    ],
     "files": [
       "J-0038_ep7_vo_gen1.mp3"
     ],
@@ -2221,8 +2226,11 @@
         "by": "claude",
         "msg": "Script written with the performance analysis applied (hook from daily life, open loop, concept named late, 40–50 s, share line). Waiting for your review."
       },
-      "2026-12-11 15:40 IST: voiceover generated once in ElevenLabs (Rajesh, Eleven v4, stability 50, similarity 75), 37.1 s. Building the reel."
-    ]
+      "2026-12-11 15:40 IST: voiceover generated once in ElevenLabs (Rajesh, Eleven v4, stability 50, similarity 75), 37.1 s. Building the reel.",
+      "2026-12-11T10:31:54Z Ep 7 reel rendered (38.1 s, -14 LUFS), sent for review"
+    ],
+    "media_url": "https://raw.githubusercontent.com/raxx21/reels-media/main/2026-12/app_andar_se_ep7_cache.mp4",
+    "thumb_src": "media/thumb_J-0038.jpg"
   },
   "J-0039": {
     "code": "J-0039",
