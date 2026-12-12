@@ -1,5 +1,15 @@
 [
   {
+    "id": "a-20261212-1141-sched38",
+    "at": "2026-12-12T11:41:05Z",
+    "kind": "schedule",
+    "title": "App Andar Se Eps 3 to 8 scheduled, one a day at 8 PM",
+    "detail": "Metricool, Dec 12 to Dec 17 at 8 PM IST. Each is an Instagram trial reel plus a YouTube Short (education, not for kids). Short captions, max 5 hashtags. Post ids 465092187, 465092589, 465092626, 465092658, 465092703, 465092738.",
+    "job": "J-0034",
+    "by": "claude",
+    "where": "chat"
+  },
+  {
     "id": "a-20261212-ep2trial",
     "at": "2026-12-12T02:22:00Z",
     "kind": "schedule",
