@@ -96,10 +96,11 @@
       "at": "2026-12-11T20:00:00",
       "network": "instagram",
       "type": "REEL",
-      "status": "PENDING",
+      "status": "PUBLISHED",
       "url": "",
       "title": "Same seat, same second, do log. App Andar Se Ep 2",
-      "job": "J-0033"
+      "job": "J-0033",
+      "note": "Went out on the main feed by mistake; to be archived in Instagram, reposted as a trial reel Dec 12"
     },
     {
       "id": 463583366,
@@ -109,6 +110,16 @@
       "status": "PENDING",
       "url": "",
       "title": "Same Seat, Same Second: Seat Kisko Milegi? 🎬 #shorts",
+      "job": "J-0033"
+    },
+    {
+      "id": 464764010,
+      "at": "2026-12-12T12:00:00",
+      "network": "instagram",
+      "type": "TRIAL_REEL",
+      "status": "PENDING",
+      "url": "",
+      "title": "Same seat, same second, do log. App Andar Se Ep 2 (trial repost)",
       "job": "J-0033"
     }
   ]
